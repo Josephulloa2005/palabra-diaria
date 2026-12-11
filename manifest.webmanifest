@@ -1,13 +1,14 @@
 {
-  "name": "Palabra Diaria",
-  "short_name": "Palabra",
-  "description": "Versículos bíblicos diarios, favoritos y notas personales.",
+  "name": "Mi Carta de Amor",
+  "short_name": "Mi Carta",
+  "description": "Una carta romántica con compromisos, mensajes y una nota especial.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#faf7f2",
-  "theme_color": "#2f5241",
+  "background_color": "#fbf7f2",
+  "theme_color": "#9f3a4b",
   "lang": "es",
   "icons": [
     {

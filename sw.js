@@ -1,4 +1,4 @@
-const CACHE_NAME = "palabra-diaria-v2";
+const CACHE_NAME = "mi-carta-amor-v1";
 const CORE_ASSETS = [
   "./",
   "./index.html",

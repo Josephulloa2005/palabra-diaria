@@ -3,142 +3,166 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#9f3a4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Palabra Diaria" />
-  <meta name="format-detection" content="telephone=no" />
-  <meta name="theme-color" content="#faf7f2" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="application-name" content="Palabra Diaria" />
+  <meta name="apple-mobile-web-app-title" content="Mi Carta" />
+  <meta name="application-name" content="Mi Carta de Amor" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232f5241'/%3E%3Cpath d='M45 48h34a18 18 0 0 1 18 18v66a14 14 0 0 0-14-14H45zM135 48h-34a18 18 0 0 0-18 18v66a14 14 0 0 1 14-14h38z' fill='none' stroke='%23faf7f2' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <title>Versículo Bíblico Diario</title>
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Para volver a ganarme tu corazón</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #faf7f2;
-      --bg-card: #ffffff;
-      --bg-subtle: #f3ede3;
-      --border-soft: #e6ddd0;
-      --text-main: #1f2421;
-      --text-muted: #5b635d;
-      --accent: #2f5241;
-      --accent-soft: #e6efe9;
-      --gold: #9a7438;
-      --gold-soft: #f7f0e3;
-      --shadow-card: 0 12px 32px -12px rgba(31, 36, 33, 0.08);
-      --radius-xl: 24px;
-    }
-
-    html.dark {
-      --bg-page: #131619;
-      --bg-card: #1b2024;
-      --bg-subtle: #23292e;
-      --border-soft: #2e363d;
-      --text-main: #f3efe8;
-      --text-muted: #a4adb3;
-      --accent: #6da384;
-      --accent-soft: #203128;
-      --gold: #d6b172;
-      --gold-soft: #2b251c;
-      --shadow-card: 0 14px 36px -12px rgba(0, 0, 0, 0.45);
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-      scroll-behavior: smooth;
+      --bg-paper: #fbf7f2;
+      --bg-card: #fffdf9;
+      --ink: #2c2123;
+      --ink-muted: #6e5c60;
+      --accent: #9f3a4b;
+      --accent-soft: #f5e6e8;
+      --accent-hover: #822c3b;
+      --sage: #5c7260;
+      --border: #eadfd6;
     }
 
     body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(238, 170, 177, 0.22) 0%, transparent 28%),
+        radial-gradient(circle at 92% 18%, rgba(167, 183, 143, 0.18) 0%, transparent 24%),
+        radial-gradient(circle at 86% 88%, rgba(159, 58, 75, 0.09) 0%, transparent 32%),
+        linear-gradient(135deg, #fffaf7 0%, #f8f1ea 100%);
       min-height: 100vh;
       min-height: 100dvh;
-      padding-left: env(safe-area-inset-left);
-      padding-right: env(safe-area-inset-right);
+      position: relative;
+      padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
-      -webkit-tap-highlight-color: transparent;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    button, a, input, textarea {
-      touch-action: manipulation;
-    }
-
-    button {
-      min-height: 44px;
-    }
-
-    :focus-visible {
-      outline: 3px solid color-mix(in srgb, var(--gold) 75%, transparent);
-      outline-offset: 3px;
-    }
-
-    .skip-link {
+    body::before,
+    body::after {
+      content: "";
       position: fixed;
-      top: 0.75rem;
-      left: 0.75rem;
-      z-index: 100;
-      transform: translateY(-150%);
-      padding: 0.75rem 1rem;
-      border-radius: 0.75rem;
-      background: var(--accent);
-      color: #fff;
-      transition: transform 0.18s ease;
+      z-index: -1;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      filter: blur(48px);
+      opacity: 0.24;
+      pointer-events: none;
     }
 
-    .skip-link:focus {
-      transform: translateY(0);
+    body::before {
+      left: -120px;
+      bottom: -100px;
+      background: #dca0a8;
     }
 
-    input, textarea {
-      -webkit-appearance: none;
-      appearance: none;
-      font-size: 16px;
+    body::after {
+      right: -140px;
+      top: 18%;
+      background: #aab89a;
     }
 
-    @media (min-width: 640px) {
-      input, textarea {
-        font-size: 0.875rem;
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .paper-card {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(224, 207, 193, 0.9);
+      box-shadow: 0 24px 70px -28px rgba(92, 54, 63, 0.28);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(245, 230, 232, 0.55), transparent 18%),
+        linear-gradient(135deg, rgba(255,255,255,0.78), rgba(255,253,249,0.95));
+    }
+
+    header {
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .floral-corner {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      pointer-events: none;
+      opacity: 0.42;
+      color: #9f3a4b;
+      transition: opacity 0.3s ease;
+    }
+
+    .floral-corner.top-right {
+      right: -18px;
+      top: -20px;
+      transform: rotate(12deg);
+    }
+
+    .floral-corner.bottom-left {
+      left: -22px;
+      bottom: -24px;
+      transform: rotate(196deg);
+      color: #718064;
+    }
+
+    @media (max-width: 640px) {
+      .floral-corner {
+        width: 112px;
+        height: 112px;
+        opacity: 0.28;
       }
     }
 
-    .ios-header {
-      padding-top: env(safe-area-inset-top);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
+    .promise-item {
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .font-verse {
-      font-family: "Georgia", "Cambria", "Times New Roman", Times, serif;
+    .promise-item:hover {
+      transform: translateY(-1px);
+      border-color: #d9c3b8;
     }
 
-    .card-surface {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-card);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+    .promise-item.is-checked {
+      background-color: #fdf8f8;
+      border-color: rgba(159, 58, 75, 0.35);
     }
 
-    .card-surface:hover {
-      border-color: color-mix(in srgb, var(--accent) 24%, var(--border-soft));
+    .heart-check {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .subtle-surface {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-soft);
+    .promise-item.is-checked .heart-check {
+      transform: scale(1.06);
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
-    .fade-in {
-      animation: fadeSlide 0.28s ease-out;
+    .wax-seal-btn {
+      background: radial-gradient(circle at 32% 30%, #b84a5c 0%, #8f2d3e 65%, #6e1f2d 100%);
+      box-shadow: 0 8px 20px -4px rgba(143, 45, 62, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, opacity 0.25s ease;
     }
 
-    @keyframes fadeSlide {
+    .wax-seal-btn:hover:not(:disabled) {
+      transform: scale(1.04) translateY(-1px);
+      box-shadow: 0 12px 24px -4px rgba(143, 45, 62, 0.52), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    }
+
+    .wax-seal-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(10px);
       }
       to {
         opacity: 1;
@@ -146,998 +170,918 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+    .reveal-anim {
+      animation: fadeSlideUp 0.45s ease forwards;
+    }
+
+    @keyframes floatPetal {
+      0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(110px) rotate(45deg);
+        opacity: 0;
       }
     }
 
-    @media (max-width: 639px) {
-      body {
-        padding-bottom: calc(84px + env(safe-area-inset-bottom));
-      }
-      .app-header {
-        border: 0;
-      }
-      .desktop-tabs {
-        display: none !important;
-      }
-      #main-content {
-        padding-top: 1.25rem;
-      }
-      .mobile-main-card {
-        border-radius: var(--radius-xl);
-      }
-      .verse-actions {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
-      }
-      .verse-actions button {
-        justify-content: center;
-        min-width: 0;
-      }
-      .verse-actions button:last-child {
-        grid-column: 1 / -1;
-      }
-    }
-
-    .bottom-nav {
-      display: none;
-    }
-
-    @media (max-width: 639px) {
-      .bottom-nav {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        position: fixed;
-        left: 12px;
-        right: 12px;
-        bottom: calc(10px + env(safe-area-inset-bottom));
-        z-index: 40;
-        height: 68px;
-        padding: 6px;
-        border: 1px solid var(--border-soft);
-        border-radius: 22px;
-        background: color-mix(in srgb, var(--bg-card) 92%, transparent);
-        box-shadow: 0 12px 34px rgba(31, 36, 33, 0.16);
-        -webkit-backdrop-filter: blur(18px);
-        backdrop-filter: blur(18px);
-      }
-
-      .bottom-nav button {
-        min-height: 54px;
-        border: 0;
-        border-radius: 16px;
-        background: transparent;
-        color: var(--text-muted);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 3px;
-        font-size: 11px;
-        font-weight: 700;
-      }
-
-      .bottom-nav button[aria-selected="true"] {
-        background: var(--accent-soft);
-        color: var(--accent);
-      }
-
-      .bottom-nav svg {
-        width: 20px;
-        height: 20px;
-      }
-    }
-
-    #btn-install {
-      display: none;
+    .petal-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: floatPetal 2.4s ease-out forwards;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200/60">
-  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
-  <!-- Barra superior -->
-  <header class="app-header sticky top-0 z-20 ios-header border-b" style="background-color: color-mix(in srgb, var(--bg-page) 88%, transparent); border-color: var(--border-soft);">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--accent-soft); color: var(--accent);">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-          </svg>
-        </div>
-        <div class="truncate">
-          <h1 class="text-base sm:text-lg font-semibold tracking-tight truncate">Palabra Diaria</h1>
-          <p class="text-xs truncate" style="color: var(--text-muted);">Reina-Valera 1960</p>
-        </div>
-      </div>
+<body class="antialiased selection:bg-[#f5e6e8] selection:text-[#822c3b]">
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="btn-install" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border" style="border-color: var(--border-soft); background-color: var(--accent); color: #fff;">
-          Instalar
-        </button>
-        <button id="btn-font-dec" type="button" title="Reducir tamaño de texto" aria-label="Reducir tamaño de texto" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition hover:opacity-80" style="border-color: var(--border-soft); background-color: var(--bg-card);">
-          A-
-        </button>
-        <button id="btn-font-inc" type="button" title="Aumentar tamaño de texto" aria-label="Aumentar tamaño de texto" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition hover:opacity-80" style="border-color: var(--border-soft); background-color: var(--bg-card);">
-          A+
-        </button>
-        <button id="btn-theme" type="button" title="Cambiar modo claro u oscuro" aria-label="Cambiar modo claro u oscuro" class="p-2 rounded-lg border transition hover:opacity-80" style="border-color: var(--border-soft); background-color: var(--bg-card);">
-          <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-          </svg>
-          <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
-          </svg>
-        </button>
-      </div>
+  <div id="musicPlayer" class="fixed -left-[9999px] -top-[9999px] pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Top Controls Bar -->
+  <header class="w-full max-w-3xl mx-auto px-4 pt-5 pb-2 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2 text-xs font-medium text-[#6e5c60]">
+      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#f5e6e8] text-[#9f3a4b]">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </span>
+      <span>Nota de compromiso</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="soundToggleBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-[#eadfd6] bg-[#fffdf9] text-[#6e5c60] hover:text-[#2c2123] hover:border-[#d9c3b8] transition"
+        aria-pressed="false"
+        title="Reproducir o pausar Olivia Dean - So Easy (To Fall In Love)"
+      >
+        <svg id="soundIconOff" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg id="soundIconOn" class="w-3.5 h-3.5 hidden text-[#9f3a4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <span id="soundLabel">Música: Off</span>
+      </button>
+
+      <button
+        id="modeToggleBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-[#eadfd6] bg-[#fffdf9] text-[#2c2123] hover:border-[#9f3a4b] transition"
+      >
+        <svg class="w-3.5 h-3.5 text-[#9f3a4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span id="modeLabel">Personalizar</span>
+      </button>
     </div>
   </header>
 
-  <!-- Navegación por pestañas -->
-  <nav class="desktop-tabs max-w-4xl w-full mx-auto px-4 sm:px-6 pt-5" aria-label="Secciones principales">
-    <div id="tab-list" class="grid grid-cols-3 w-full sm:inline-grid sm:w-auto p-1 rounded-xl subtle-surface gap-1" role="tablist" aria-label="Contenido">
-      <button id="tab-today" type="button" role="tab" aria-selected="true" aria-controls="view-today" class="px-3 sm:px-4 py-1.5 rounded-lg text-sm font-medium transition">
-        Hoy
-      </button>
-      <button id="tab-explore" type="button" role="tab" aria-selected="false" aria-controls="view-explore" tabindex="-1" class="px-3 sm:px-4 py-1.5 rounded-lg text-sm font-medium transition">
-        Explorar
-      </button>
-      <button id="tab-favorites" type="button" role="tab" aria-selected="false" aria-controls="view-favorites" tabindex="-1" class="px-3 sm:px-4 py-1.5 rounded-lg text-sm font-medium transition inline-flex items-center justify-center gap-1.5">
-        <span>Favoritos</span>
-        <span id="fav-count-badge" class="px-1.5 py-0.5 text-[11px] rounded-full font-semibold" aria-label="0 versículos" style="background-color: var(--gold-soft); color: var(--gold);">0</span>
-      </button>
-    </div>
-  </nav>
+  <!-- Main Letter Container -->
+  <main class="w-full max-w-3xl mx-auto px-4 py-4 pb-16">
+    <article class="paper-card rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+      <svg class="floral-corner top-right" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+        <path d="M20 132C48 112 63 86 68 48M67 49C69 31 62 18 50 10M68 49C85 30 100 25 116 27" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M50 10c-13 1-20 9-18 20 12 4 23-3 18-20ZM116 27c-12-8-23-5-29 5 9 9 20 10 29-5ZM68 49c-13-1-23 6-24 17 13 7 24 1 24-17Z" fill="#f3d9dc" stroke="currentColor" stroke-width="1"/>
+        <path d="M25 128c14-17 28-21 42-12-8 16-24 20-42 12ZM51 91c-17-9-31-5-38 8 13 13 27 11 38-8Z" fill="#dfe6d7" stroke="#718064" stroke-width="1"/>
+      </svg>
+      <svg class="floral-corner bottom-left" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+        <path d="M20 132C48 112 63 86 68 48M67 49C69 31 62 18 50 10M68 49C85 30 100 25 116 27" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M50 10c-13 1-20 9-18 20 12 4 23-3 18-20ZM116 27c-12-8-23-5-29 5 9 9 20 10 29-5ZM68 49c-13-1-23 6-24 17 13 7 24 1 24-17Z" fill="#edf1e8" stroke="currentColor" stroke-width="1"/>
+      </svg>
 
-  <!-- Contenido principal -->
-  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6" tabindex="-1">
-    <!-- Vista: HOY -->
-    <section id="view-today" class="space-y-5" role="tabpanel" aria-labelledby="tab-today">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p id="today-date" class="text-xs sm:text-sm font-medium uppercase tracking-wider" style="color: var(--gold);"></p>
-          <p id="daily-status-label" class="text-xs mt-0.5" style="color: var(--text-muted);">Versículo del día</p>
-        </div>
-        <button id="btn-back-today" type="button" class="hidden text-xs font-medium px-3 py-1.5 rounded-lg border transition hover:opacity-80" style="border-color: var(--border-soft); background-color: var(--bg-card); color: var(--accent);">
-          Volver al de hoy
-        </button>
+      <!-- Subtle Botanical SVG Accent -->
+      <div class="flex justify-center mb-5" aria-hidden="true">
+        <svg class="w-16 h-12 text-[#9f3a4b] opacity-80" viewBox="0 0 80 56" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 50 C40 34, 40 20, 40 12" />
+          <path d="M40 38 C32 36, 26 30, 25 22 C33 23, 38 29, 40 38 Z" fill="rgba(92,114,96,0.12)" stroke="#5c7260" />
+          <path d="M40 34 C48 32, 54 26, 55 18 C47 19, 42 25, 40 34 Z" fill="rgba(92,114,96,0.12)" stroke="#5c7260" />
+          <path d="M40 20 C33 18, 31 9, 36 6 C38 8, 40 11, 40 14 C40 11, 42 8, 44 6 C49 9, 47 18, 40 20 Z" fill="rgba(159,58,75,0.14)" />
+        </svg>
       </div>
 
-      <!-- Tarjeta principal del versículo -->
-      <article id="main-verse-card" class="mobile-main-card card-surface rounded-2xl p-6 sm:p-10 fade-in">
-        <div class="flex items-center justify-between gap-3 mb-6">
-          <span id="main-theme-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold" style="background-color: var(--accent-soft); color: var(--accent);"></span>
-          <span class="text-xs font-medium" style="color: var(--text-muted);">RVR1960</span>
+      <!-- Opening Prompt Header -->
+      <div class="text-center max-w-xl mx-auto mb-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#6e5c60] font-medium mb-3">
+          Con el corazón en la mano
+        </p>
+
+        <h1 id="headlineDisplay" class="font-serif-editorial text-3xl sm:text-4xl md:text-[2.6rem] leading-tight font-semibold text-[#2c2123]">
+          Para volver a ganarme tu corazón, tengo que:
+        </h1>
+
+        <div id="headlineEditWrap" class="hidden mt-3">
+          <input
+            id="headlineInput"
+            type="text"
+            class="w-full text-center font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#2c2123] bg-[#fbf7f2] border border-[#d9c3b8] rounded-xl px-4 py-2 focus:outline-none focus:border-[#9f3a4b]"
+            value="Para volver a ganarme tu corazón, tengo que:"
+          />
         </div>
 
-        <blockquote id="main-verse-text" class="font-verse leading-relaxed tracking-normal mb-6 text-xl sm:text-2xl"></blockquote>
+        <p id="subtitleDisplay" class="mt-3 text-sm sm:text-base text-[#6e5c60] leading-relaxed">
+          No basta con decirlo; cada punto aquí es un compromiso real que quiero cumplir contigo, paso a paso.
+        </p>
 
-        <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t" style="border-color: var(--border-soft);">
-          <cite id="main-verse-ref" class="not-italic text-base sm:text-lg font-semibold" style="color: var(--gold);"></cite>
+        <div id="subtitleEditWrap" class="hidden mt-2">
+          <textarea
+            id="subtitleInput"
+            rows="2"
+            class="w-full text-center text-sm text-[#6e5c60] bg-[#fbf7f2] border border-[#d9c3b8] rounded-xl px-3 py-2 focus:outline-none focus:border-[#9f3a4b]"
+          >No basta con decirlo; cada punto aquí es un compromiso real que quiero cumplir contigo, paso a paso.</textarea>
+        </div>
+      </div>
 
-          <div class="verse-actions flex flex-wrap items-center gap-2">
-            <button id="btn-favorite-main" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium border transition hover:opacity-85" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">
-              <svg id="icon-fav-main" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-              </svg>
-              <span id="label-fav-main">Guardar</span>
-            </button>
+      <!-- Progress Bar -->
+      <div class="mb-7 bg-[#fbf7f2] border border-[#eadfd6] rounded-2xl p-4">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-medium mb-2">
+          <span class="text-[#6e5c60]">Compromisos marcados</span>
+          <span id="progressText" class="text-[#9f3a4b] font-semibold">0 de 6</span>
+        </div>
+        <div class="w-full h-2.5 bg-[#efe4dc] rounded-full overflow-hidden">
+          <div
+            id="progressBar"
+            class="h-full bg-gradient-to-r from-[#b84a5c] to-[#9f3a4b] rounded-full transition-all duration-500 ease-out"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
 
-            <button id="btn-copy-main" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium border transition hover:opacity-85" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-              </svg>
-              <span>Copiar</span>
-            </button>
+      <!-- Promises List -->
+      <section aria-label="Lista de compromisos">
+        <ul id="promisesList" class="space-y-3"></ul>
 
-            <button id="btn-share-main" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium border transition hover:opacity-85" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-                <polyline points="16 6 12 2 8 6" />
-                <line x1="12" x2="12" y1="2" y2="15" />
-              </svg>
-              <span>Compartir</span>
-            </button>
-
-            <button id="btn-random-main" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium text-white transition hover:opacity-90" style="background-color: var(--accent);">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-                <path d="M21 3v5h-5" />
-                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-                <path d="M8 16H3v5" />
-              </svg>
-              <span>Otro versículo</span>
+        <!-- Add New Promise (Visible in Edit Mode) -->
+        <form id="addPromiseForm" class="hidden mt-5 p-4 rounded-2xl bg-[#fbf7f2] border border-dashed border-[#d9c3b8] space-y-3">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#6e5c60]">
+            Añadir un nuevo compromiso
+          </div>
+          <input
+            id="newPromiseTitle"
+            type="text"
+            placeholder="Ej: Escucharte con calma cuando algo te duela..."
+            class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#eadfd6] bg-white focus:outline-none focus:border-[#9f3a4b]"
+            required
+          />
+          <input
+            id="newPromiseNote"
+            type="text"
+            placeholder="Detalle o reflexión breve (opcional)"
+            class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#eadfd6] bg-white focus:outline-none focus:border-[#9f3a4b]"
+          />
+          <div class="flex justify-end">
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#9f3a4b] text-white hover:bg-[#822c3b] transition"
+            >
+              Agregar a la lista
             </button>
           </div>
-        </div>
-      </article>
+        </form>
+      </section>
 
-      <!-- Reflexión breve + Nota personal -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="card-surface rounded-2xl p-5">
-          <h2 class="text-sm font-semibold mb-2 flex items-center gap-2" style="color: var(--accent);">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />
+      <!-- Messages Section: Lo que quiero que sepas -->
+      <section class="mt-10 pt-8 border-t border-[#eadfd6]" aria-label="Mensajes para ti">
+        <div class="text-center max-w-lg mx-auto mb-6">
+          <p class="text-xs uppercase tracking-[0.18em] text-[#9f3a4b] font-semibold mb-1.5">
+            Lo que quiero que sepas
+          </p>
+          <p class="text-sm text-[#6e5c60]">
+            Que nunca te quede duda de lo que significas para mí.
+          </p>
+        </div>
+        <div id="messagesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+      </section>
+
+      <!-- Wax Seal / Final Letter Section -->
+      <section class="mt-10 pt-8 border-t border-[#eadfd6] text-center relative" id="sealSection">
+        <div id="sealPromptBox" class="space-y-4">
+          <p id="sealHint" class="text-sm text-[#6e5c60]">
+            Marca los compromisos arriba o abre el sello cuando quieras leer el cierre.
+          </p>
+          <button
+            id="openSealBtn"
+            type="button"
+            class="wax-seal-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-white text-sm font-medium tracking-wide cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
-            Reflexión para hoy
-          </h2>
-          <p id="main-reflection" class="text-sm leading-relaxed" style="color: var(--text-muted);"></p>
+            <span>Abrir la nota final</span>
+          </button>
         </div>
 
-        <div class="card-surface rounded-2xl p-5 flex flex-col">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <h2 class="text-sm font-semibold" style="color: var(--gold);">Tu nota personal</h2>
-            <span id="note-saved-hint" class="text-[11px] font-medium opacity-0 transition-opacity" style="color: var(--accent);">Guardada</span>
-          </div>
-          <textarea id="personal-note" rows="3" placeholder="Escribe una oración, gratitud o pensamiento sobre este versículo..." class="w-full rounded-xl p-3 text-sm resize-none focus:outline-none focus:ring-2" style="background-color: var(--bg-subtle); border: 1px solid var(--border-soft); color: var(--text-main); --tw-ring-color: var(--accent);"></textarea>
-          <div class="mt-2.5 flex justify-end">
-            <button id="btn-save-note" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition hover:opacity-90 text-white" style="background-color: var(--gold);">
-              Guardar nota
+        <!-- Revealed Closing Letter -->
+        <div id="closingLetter" class="hidden text-left bg-[#fbf7f2] border border-[#eadfd6] rounded-2xl p-6 sm:p-8 mt-2 reveal-anim">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs uppercase tracking-[0.18em] text-[#9f3a4b] font-semibold">
+              Y si me das la oportunidad...
+            </span>
+            <button
+              id="closeLetterBtn"
+              type="button"
+              class="text-xs text-[#6e5c60] hover:text-[#2c2123] underline underline-offset-2"
+            >
+              Cerrar
             </button>
           </div>
+
+          <p id="letterBodyDisplay" class="font-serif-editorial text-xl sm:text-2xl leading-relaxed text-[#2c2123] italic">
+            Sé que los hechos valen mil veces más que cualquier promesa escrita. No te pido que olvides de golpe, sino que me dejes demostrarte cada día que tu paz, tu risa y tu corazón son mi prioridad.
+          </p>
+
+          <div id="letterEditWrap" class="hidden mt-3 space-y-3">
+            <textarea
+              id="letterBodyInput"
+              rows="4"
+              class="w-full font-serif-editorial text-lg text-[#2c2123] bg-white border border-[#d9c3b8] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#9f3a4b]"
+            ></textarea>
+            <input
+              id="signatureInput"
+              type="text"
+              placeholder="Tu firma..."
+              class="w-full text-sm text-[#2c2123] bg-white border border-[#d9c3b8] rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#9f3a4b]"
+            />
+          </div>
+
+          <p id="signatureDisplay" class="mt-5 text-right font-serif-editorial text-xl font-semibold text-[#9f3a4b]">
+            — Con todo mi cariño, siempre tuyo.
+          </p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Vista: EXPLORAR -->
-    <section id="view-explore" class="hidden space-y-5" role="tabpanel" aria-labelledby="tab-explore">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-lg font-semibold">Explorar por tema</h2>
-          <p class="text-xs sm:text-sm" style="color: var(--text-muted);">Elige un tema según lo que necesites hoy.</p>
-        </div>
-        <label class="sr-only" for="search-input">Buscar versículos por palabra, libro o tema</label>
-        <input id="search-input" type="search" placeholder="Buscar palabra o libro..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl text-sm border focus:outline-none focus:ring-2" style="background-color: var(--bg-card); border-color: var(--border-soft); color: var(--text-main);" />
-      </div>
+      <!-- Subtle Footer Actions -->
+      <footer class="mt-8 pt-5 border-t border-[#f0e7df] flex flex-wrap items-center justify-between gap-3 text-xs text-[#6e5c60]">
+        <button
+          id="copyTextBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 hover:text-[#9f3a4b] transition"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Copiar texto</span>
+        </button>
 
-      <div id="theme-filters" class="flex flex-wrap gap-2"></div>
-
-      <div id="explore-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-live="polite"></div>
-    </section>
-
-    <!-- Vista: FAVORITOS -->
-    <section id="view-favorites" class="hidden space-y-5" role="tabpanel" aria-labelledby="tab-favorites">
-      <div>
-        <h2 class="text-lg font-semibold">Tus versículos favoritos</h2>
-        <p class="text-xs sm:text-sm" style="color: var(--text-muted);">Guarda los pasajes que quieras tener siempre a mano.</p>
-      </div>
-      <div id="favorites-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-live="polite"></div>
-    </section>
+        <button
+          id="resetBtn"
+          type="button"
+          class="hover:text-[#9f3a4b] transition"
+        >
+          Reiniciar marcas
+        </button>
+      </footer>
+    </article>
   </main>
 
-  <nav class="bottom-nav" aria-label="Navegación móvil" role="tablist">
-    <button id="mobile-tab-today" type="button" role="tab" aria-selected="true" aria-controls="view-today">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" /><path d="M9 20v-6h6v6" />
-      </svg>
-      <span>Hoy</span>
-    </button>
-    <button id="mobile-tab-explore" type="button" role="tab" aria-selected="false" aria-controls="view-explore">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" />
-      </svg>
-      <span>Explorar</span>
-    </button>
-    <button id="mobile-tab-favorites" type="button" role="tab" aria-selected="false" aria-controls="view-favorites">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" />
-      </svg>
-      <span>Favoritos</span>
-    </button>
-  </nav>
-
-  <!-- Toast de notificación -->
-  <div id="toast" role="status" aria-live="polite" class="fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-sm font-medium text-white shadow-lg pointer-events-none opacity-0 transition-opacity duration-200" style="bottom: calc(1.25rem + env(safe-area-inset-bottom)); background-color: var(--accent);">
-    Copiado al portapapeles
-  </div>
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-[#2c2123] text-white text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50"
+  ></div>
 
   <script>
-    const VERSES = [
-      {
-        id: "sal-23-1",
-        ref: "Salmos 23:1",
-        theme: "Paz",
-        text: "Jehová es mi pastor; nada me faltará.",
-        reflection: "Recuerda hoy que no caminas solo: Dios cuida de tus pasos, provee lo necesario y te guía hacia lugares de descanso."
-      },
-      {
-        id: "fil-4-13",
-        ref: "Filipenses 4:13",
-        theme: "Fortaleza",
-        text: "Todo lo puedo en Cristo que me fortalece.",
-        reflection: "Tu capacidad no depende solo de tus propias fuerzas, sino de la gracia y el sostén que Cristo te da en cada desafío."
-      },
-      {
-        id: "jer-29-11",
-        ref: "Jeremías 29:11",
-        theme: "Esperanza",
-        text: "Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.",
-        reflection: "Aun cuando el panorama parezca incierto, el propósito de Dios para tu vida está lleno de paz y esperanza."
-      },
-      {
-        id: "isa-41-10",
-        ref: "Isaías 41:10",
-        theme: "Fortaleza",
-        text: "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.",
-        reflection: "El miedo pierde su fuerza cuando recuerdas quién está a tu lado sosteniéndote con fidelidad."
-      },
-      {
-        id: "pro-3-5-6",
-        ref: "Proverbios 3:5-6",
-        theme: "Sabiduría",
-        text: "Fíate de Jehová de todo tu corazón, y no te apoyes en tu propia prudencia. Reconócelo en todos tus caminos, y él enderezará tus veredas.",
-        reflection: "Antes de tomar una decisión importante hoy, entrégala a Dios y confía en Su dirección más que en tus propios cálculos."
-      },
-      {
-        id: "rom-8-28",
-        ref: "Romanos 8:28",
-        theme: "Esperanza",
-        text: "Y sabemos que a los que aman a Dios, todas las cosas les ayudan a bien, esto es, a los que conforme a su propósito son llamados.",
-        reflection: "Incluso los momentos difíciles pueden transformarse en instrumentos de crecimiento y bien cuando confías en Dios."
-      },
-      {
-        id: "mat-6-33",
-        ref: "Mateo 6:33",
-        theme: "Sabiduría",
-        text: "Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.",
-        reflection: "Al poner a Dios en el primer lugar de tus prioridades, las demás preocupaciones encuentran su justo orden."
-      },
-      {
-        id: "jos-1-9",
-        ref: "Josué 1:9",
-        theme: "Fortaleza",
-        text: "Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo en dondequiera que vayas.",
-        reflection: "La valentía cristiana nace de saber que la presencia de Dios te acompaña en cada lugar al que vas."
-      },
-      {
-        id: "isa-26-3",
-        ref: "Isaías 26:3",
-        theme: "Paz",
-        text: "Tú guardarás en completa paz a aquel cuyo pensamiento en ti persevera; porque en ti ha confiado.",
-        reflection: "Mantener tu mente enfocada en la fidelidad de Dios es el camino hacia una paz profunda y estable."
-      },
-      {
-        id: "jua-3-16",
-        ref: "Juan 3:16",
-        theme: "Amor y Fe",
-        text: "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
-        reflection: "El amor de Dios no es abstracto: se demostró de forma concreta y generosa al darnos salvación y vida."
-      },
-      {
-        id: "sal-27-1",
-        ref: "Salmos 27:1",
-        theme: "Fortaleza",
-        text: "Jehová es mi luz y mi salvación; ¿de quién temeré? Jehová es la fortaleza de mi vida; ¿de quién he de atemorizarme?",
-        reflection: "Cuando Dios ilumina tu camino, ninguna sombra ni temor tiene la última palabra sobre tu corazón."
-      },
-      {
-        id: "sal-119-105",
-        ref: "Salmos 119:105",
-        theme: "Sabiduría",
-        text: "Lámpara es a mis pies tu palabra, y lumbrera a mi camino.",
-        reflection: "La Escritura ilumina el paso inmediato que debes dar hoy y te muestra la dirección correcta hacia adelante."
-      },
-      {
-        id: "sal-119-165",
-        ref: "Salmos 119:165",
-        theme: "Paz",
-        text: "Mucha paz tienen los que aman tu ley, y no hay para ellos tropiezo.",
-        reflection: "Amar y practicar la Palabra de Dios trae estabilidad interior y te guarda de tropezar en el camino."
-      },
-      {
-        id: "jua-14-27",
-        ref: "Juan 14:27",
-        theme: "Paz",
-        text: "La paz os dejo, mi paz os doy; yo no os la doy como el mundo la da. No se turbe vuestro corazón, ni tenga miedo.",
-        reflection: "Jesús ofrece una paz que no depende de que todo sea perfecto alrededor, sino de Su presencia en tu interior."
-      },
-      {
-        id: "jua-16-33",
-        ref: "Juan 16:33",
-        theme: "Esperanza",
-        text: "Estas cosas os he hablado para que en mí tengáis paz. En el mundo tendréis aflicción; pero confiad, yo he vencido al mundo.",
-        reflection: "Las dificultades son reales, pero también lo es la victoria de Cristo, en quien puedes descansar."
-      },
-      {
-        id: "1pe-5-7",
-        ref: "1 Pedro 5:7",
-        theme: "Paz",
-        text: "Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.",
-        reflection: "No tienes que cargar solo con tus preocupaciones; entrégalas hoy en oración sabiendo que Dios cuida de ti."
-      },
-      {
-        id: "2ti-1-7",
-        ref: "2 Timoteo 1:7",
-        theme: "Fortaleza",
-        text: "Porque no nos ha dado Dios espíritu de cobardía, sino de poder, de amor y de dominio propio.",
-        reflection: "Ante cualquier reto de hoy, recuerda que Dios ha puesto en ti valentía, amor genuino y templanza."
-      },
-      {
-        id: "sal-46-1",
-        ref: "Salmos 46:1",
-        theme: "Fortaleza",
-        text: "Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones.",
-        reflection: "Dios no es un refugio lejano: es un auxilio cercano y oportuno justo cuando más lo necesitas."
-      },
-      {
-        id: "sal-34-18",
-        ref: "Salmos 34:18",
-        theme: "Esperanza",
-        text: "Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.",
-        reflection: "En los momentos de tristeza o fragilidad, la cercanía compasiva de Dios se hace aún más real."
-      },
-      {
-        id: "2co-5-17",
-        ref: "2 Corintios 5:17",
-        theme: "Esperanza",
-        text: "De modo que si alguno está en Cristo, nueva criatura es; las cosas viejas pasaron; he aquí todas son hechas nuevas.",
-        reflection: "En Cristo siempre hay oportunidad de comenzar de nuevo, dejando atrás el peso del pasado."
-      },
-      {
-        id: "gal-5-22-23",
-        ref: "Gálatas 5:22-23",
-        theme: "Amor y Fe",
-        text: "Mas el fruto del Espíritu es amor, gozo, paz, paciencia, benignidad, bondad, fe, mansedumbre, templanza; contra tales cosas no hay ley.",
-        reflection: "Pide hoy al Espíritu Santo que cultive en tu carácter estas virtudes en tu trato con los demás."
-      },
-      {
-        id: "rom-15-13",
-        ref: "Romanos 15:13",
-        theme: "Esperanza",
-        text: "Y el Dios de esperanza os llene de todo gozo y paz en el creer, para que abundéis en esperanza por el poder del Espíritu Santo.",
-        reflection: "La fe viva renueva el gozo y hace que la esperanza abunde incluso en días exigentes."
-      },
-      {
-        id: "san-1-2-4",
-        ref: "Santiago 1:2-4",
-        theme: "Sabiduría",
-        text: "Hermanos míos, tened por sumo gozo cuando os halléis en diversas pruebas, sabiendo que la prueba de vuestra fe produce paciencia.",
-        reflection: "Cada prueba superada con fe fortalece tu carácter y te vuelve más firme y maduro."
-      },
-      {
-        id: "jua-14-6",
-        ref: "Juan 14:6",
-        theme: "Amor y Fe",
-        text: "Jesús le dijo: Yo soy el camino, y la verdad, y la vida; nadie viene al Padre, sino por mí.",
-        reflection: "En medio de tantas voces, Jesús es la guía segura, la verdad firme y la fuente de vida plena."
-      }
-    ];
-
-    const THEMES = ["Todos", "Paz", "Fortaleza", "Esperanza", "Sabiduría", "Amor y Fe"];
-    const FONT_SIZES = ["text-lg sm:text-xl", "text-xl sm:text-2xl", "text-2xl sm:text-3xl"];
-
-    function getDayOfYear(date) {
-      const start = new Date(date.getFullYear(), 0, 0);
-      const diff = date - start;
-      const oneDay = 1000 * 60 * 60 * 24;
-      return Math.floor(diff / oneDay);
-    }
-
-    function loadStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
-    }
-
-    function saveStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {
-        // Ignorar si el almacenamiento está restringido
-      }
-    }
-
-    const today = new Date();
-    const dailyIndex = getDayOfYear(today) % VERSES.length;
-    const dailyVerseId = VERSES[dailyIndex].id;
-
-    const state = {
-      activeTab: "today",
-      currentVerseId: dailyVerseId,
-      selectedTheme: "Todos",
-      searchQuery: "",
-      favorites: loadStorage("vd_favorites", []),
-      notes: loadStorage("vd_notes", {}),
-      darkMode: loadStorage("vd_dark", window.matchMedia("(prefers-color-scheme: dark)").matches),
-      fontIndex: loadStorage("vd_font_idx", 1)
-    };
-
-    const el = {
-      html: document.documentElement,
-      todayDate: document.getElementById("today-date"),
-      dailyStatusLabel: document.getElementById("daily-status-label"),
-      btnBackToday: document.getElementById("btn-back-today"),
-      mainCard: document.getElementById("main-verse-card"),
-      mainThemeBadge: document.getElementById("main-theme-badge"),
-      mainVerseText: document.getElementById("main-verse-text"),
-      mainVerseRef: document.getElementById("main-verse-ref"),
-      mainReflection: document.getElementById("main-reflection"),
-      btnFavMain: document.getElementById("btn-favorite-main"),
-      iconFavMain: document.getElementById("icon-fav-main"),
-      labelFavMain: document.getElementById("label-fav-main"),
-      btnCopyMain: document.getElementById("btn-copy-main"),
-      btnShareMain: document.getElementById("btn-share-main"),
-      btnRandomMain: document.getElementById("btn-random-main"),
-      personalNote: document.getElementById("personal-note"),
-      btnSaveNote: document.getElementById("btn-save-note"),
-      noteSavedHint: document.getElementById("note-saved-hint"),
-      tabToday: document.getElementById("tab-today"),
-      tabExplore: document.getElementById("tab-explore"),
-      tabFavorites: document.getElementById("tab-favorites"),
-      mobileTabToday: document.getElementById("mobile-tab-today"),
-      mobileTabExplore: document.getElementById("mobile-tab-explore"),
-      mobileTabFavorites: document.getElementById("mobile-tab-favorites"),
-      btnInstall: document.getElementById("btn-install"),
-      favCountBadge: document.getElementById("fav-count-badge"),
-      viewToday: document.getElementById("view-today"),
-      viewExplore: document.getElementById("view-explore"),
-      viewFavorites: document.getElementById("view-favorites"),
-      themeFilters: document.getElementById("theme-filters"),
-      searchInput: document.getElementById("search-input"),
-      exploreGrid: document.getElementById("explore-grid"),
-      favoritesGrid: document.getElementById("favorites-grid"),
-      btnFontDec: document.getElementById("btn-font-dec"),
-      btnFontInc: document.getElementById("btn-font-inc"),
-      btnTheme: document.getElementById("btn-theme"),
-      iconMoon: document.getElementById("icon-moon"),
-      iconSun: document.getElementById("icon-sun"),
-      toast: document.getElementById("toast")
-    };
-
-    let toastTimer = null;
-    function showToast(msg) {
-      el.toast.textContent = msg;
-      el.toast.classList.remove("opacity-0");
-      el.toast.classList.add("opacity-100");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.toast.classList.remove("opacity-100");
-        el.toast.classList.add("opacity-0");
-      }, 2200);
-    }
-
-    function copyText(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(
-          () => showToast("Versículo copiado"),
-          () => fallbackCopy(text)
-        );
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      try {
-        document.execCommand("copy");
-        showToast("Versículo copiado");
-      } catch (e) {
-        showToast("No se pudo copiar");
-      }
-      document.body.removeChild(area);
-    }
-
-    function applyTheme() {
-      const themeMeta = document.querySelector('meta[name="theme-color"]');
-      const statusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-      if (state.darkMode) {
-        el.html.classList.add("dark");
-        el.iconMoon.classList.add("hidden");
-        el.iconSun.classList.remove("hidden");
-        el.btnTheme.setAttribute("aria-pressed", "true");
-        el.btnTheme.setAttribute("aria-label", "Cambiar a modo claro");
-        el.btnTheme.title = "Cambiar a modo claro";
-        if (themeMeta) themeMeta.setAttribute("content", "#131619");
-        if (statusMeta) statusMeta.setAttribute("content", "black-translucent");
-      } else {
-        el.html.classList.remove("dark");
-        el.iconMoon.classList.remove("hidden");
-        el.iconSun.classList.add("hidden");
-        el.btnTheme.setAttribute("aria-pressed", "false");
-        el.btnTheme.setAttribute("aria-label", "Cambiar a modo oscuro");
-        el.btnTheme.title = "Cambiar a modo oscuro";
-        if (themeMeta) themeMeta.setAttribute("content", "#faf7f2");
-        if (statusMeta) statusMeta.setAttribute("content", "default");
-      }
-    }
-
-    function applyFontSize() {
-      FONT_SIZES.forEach((cls) => {
-        cls.split(" ").forEach((c) => el.mainVerseText.classList.remove(c));
-      });
-      FONT_SIZES[state.fontIndex].split(" ").forEach((c) => el.mainVerseText.classList.add(c));
-      el.btnFontDec.disabled = state.fontIndex === 0;
-      el.btnFontInc.disabled = state.fontIndex === FONT_SIZES.length - 1;
-      el.btnFontDec.setAttribute("aria-disabled", String(el.btnFontDec.disabled));
-      el.btnFontInc.setAttribute("aria-disabled", String(el.btnFontInc.disabled));
-    }
-
-    function isFavorite(id) {
-      return state.favorites.includes(id);
-    }
-
-    function toggleFavorite(id) {
-      if (isFavorite(id)) {
-        state.favorites = state.favorites.filter((fid) => fid !== id);
-        showToast("Quitado de favoritos");
-      } else {
-        state.favorites = [...state.favorites, id];
-        showToast("Guardado en favoritos");
-      }
-      saveStorage("vd_favorites", state.favorites);
-      renderAll();
-    }
-
-    function renderDate() {
-      const formatted = today.toLocaleDateString("es-ES", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      });
-      el.todayDate.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
-    }
-
-    function renderTabs() {
-      const tabs = [
-        { btn: el.tabToday, key: "today", view: el.viewToday },
-        { btn: el.tabExplore, key: "explore", view: el.viewExplore },
-        { btn: el.tabFavorites, key: "favorites", view: el.viewFavorites }
-      ];
-      const mobileTabs = {
-        today: el.mobileTabToday,
-        explore: el.mobileTabExplore,
-        favorites: el.mobileTabFavorites
-      };
-      tabs.forEach(({ btn, key, view }) => {
-        const active = state.activeTab === key;
-        btn.setAttribute("aria-selected", String(active));
-        btn.tabIndex = active ? 0 : -1;
-        if (active) {
-          btn.style.backgroundColor = "var(--bg-card)";
-          btn.style.color = "var(--text-main)";
-          btn.classList.add("shadow-sm");
-          view.classList.remove("hidden");
-        } else {
-          btn.style.backgroundColor = "transparent";
-          btn.style.color = "var(--text-muted)";
-          btn.classList.remove("shadow-sm");
-          view.classList.add("hidden");
-        }
-      });
-      Object.entries(mobileTabs).forEach(([key, btn]) => {
-        btn.setAttribute("aria-selected", String(state.activeTab === key));
-      });
-      el.favCountBadge.textContent = String(state.favorites.length);
-      el.favCountBadge.setAttribute("aria-label", `${state.favorites.length} versículos`);
-    }
-
-    function renderMainVerse() {
-      const verse = VERSES.find((v) => v.id === state.currentVerseId) || VERSES[dailyIndex];
-      const isDaily = verse.id === dailyVerseId;
-
-      el.dailyStatusLabel.textContent = isDaily ? "Versículo del día" : "Lectura seleccionada";
-      el.btnBackToday.classList.toggle("hidden", isDaily);
-
-      el.mainThemeBadge.textContent = verse.theme;
-      el.mainVerseText.textContent = `«${verse.text}»`;
-      el.mainVerseRef.textContent = verse.ref;
-      el.mainReflection.textContent = verse.reflection;
-
-      const fav = isFavorite(verse.id);
-      el.iconFavMain.setAttribute("fill", fav ? "currentColor" : "none");
-      el.btnFavMain.style.color = fav ? "#c84b4b" : "var(--text-main)";
-      el.labelFavMain.textContent = fav ? "Guardado" : "Guardar";
-      el.btnFavMain.setAttribute("aria-pressed", String(fav));
-      el.btnFavMain.setAttribute("aria-label", fav ? "Quitar versículo de favoritos" : "Guardar versículo en favoritos");
-
-      el.personalNote.value = state.notes[verse.id] || "";
-    }
-
-    function createVerseCard(verse) {
-      const fav = isFavorite(verse.id);
-      const card = document.createElement("article");
-      card.className = "card-surface rounded-2xl p-5 flex flex-col justify-between gap-4";
-
-      card.innerHTML = `
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background-color: var(--accent-soft); color: var(--accent);">${verse.theme}</span>
-            <span class="text-xs font-semibold" style="color: var(--gold);">${verse.ref}</span>
-          </div>
-          <p class="font-verse text-base leading-relaxed">«${verse.text}»</p>
-        </div>
-        <div class="flex items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--border-soft);">
-          <button type="button" data-action="open" data-id="${verse.id}" aria-label="Meditar en ${verse.ref}" class="text-xs font-semibold hover:underline" style="color: var(--accent);">
-            Meditar en este versículo
-          </button>
-          <div class="flex items-center gap-1.5">
-            <button type="button" data-action="copy" data-id="${verse.id}" title="Copiar versículo" aria-label="Copiar ${verse.ref}" class="p-1.5 rounded-lg border transition hover:opacity-80" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-              </svg>
-            </button>
-            <button type="button" data-action="fav" data-id="${verse.id}" title="${fav ? "Quitar de favoritos" : "Guardar en favoritos"}" aria-label="${fav ? "Quitar" : "Guardar"} ${verse.ref} ${fav ? "de" : "en"} favoritos" aria-pressed="${fav}" class="p-1.5 rounded-lg border transition hover:opacity-80" style="border-color: var(--border-soft); background-color: var(--bg-subtle); color: ${fav ? "#c84b4b" : "var(--text-main)"};">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${fav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      `;
-      return card;
-    }
-
-    function renderExplore() {
-      el.themeFilters.innerHTML = "";
-      THEMES.forEach((theme) => {
-        const active = state.selectedTheme === theme;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = theme;
-        btn.setAttribute("aria-pressed", String(active));
-        btn.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold border transition";
-        if (active) {
-          btn.style.backgroundColor = "var(--accent)";
-          btn.style.borderColor = "var(--accent)";
-          btn.style.color = "#ffffff";
-        } else {
-          btn.style.backgroundColor = "var(--bg-card)";
-          btn.style.borderColor = "var(--border-soft)";
-          btn.style.color = "var(--text-muted)";
-        }
-        btn.addEventListener("click", () => {
-          state.selectedTheme = theme;
-          renderExplore();
-        });
-        el.themeFilters.appendChild(btn);
-      });
-
-      const q = state.searchQuery.trim().toLowerCase();
-      const filtered = VERSES.filter((v) => {
-        const matchTheme = state.selectedTheme === "Todos" || v.theme === state.selectedTheme;
-        const matchQuery = !q || v.text.toLowerCase().includes(q) || v.ref.toLowerCase().includes(q) || v.theme.toLowerCase().includes(q);
-        return matchTheme && matchQuery;
-      });
-
-      el.exploreGrid.innerHTML = "";
-      if (filtered.length === 0) {
-        const empty = document.createElement("p");
-        empty.className = "text-sm col-span-full py-8 text-center";
-        empty.style.color = "var(--text-muted)";
-        empty.textContent = "No se encontraron versículos con ese filtro.";
-        el.exploreGrid.appendChild(empty);
-        return;
-      }
-      filtered.forEach((v) => el.exploreGrid.appendChild(createVerseCard(v)));
-    }
-
-    function renderFavorites() {
-      const favVerses = VERSES.filter((v) => isFavorite(v.id));
-      el.favoritesGrid.innerHTML = "";
-      if (favVerses.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "card-surface rounded-2xl p-8 text-center col-span-full";
-        empty.innerHTML = `<p class="text-sm" style="color: var(--text-muted);">Aún no tienes versículos guardados. Toca <strong>Guardar</strong> en cualquier versículo para verlo aquí.</p>`;
-        el.favoritesGrid.appendChild(empty);
-        return;
-      }
-      favVerses.forEach((v) => el.favoritesGrid.appendChild(createVerseCard(v)));
-    }
-
-    function renderAll() {
-      applyTheme();
-      applyFontSize();
-      renderTabs();
-      renderMainVerse();
-      renderExplore();
-      renderFavorites();
-    }
-
-    function handleGridClick(e) {
-      const btn = e.target.closest("button[data-action]");
-      if (!btn) return;
-      const action = btn.dataset.action;
-      const id = btn.dataset.id;
-      const verse = VERSES.find((v) => v.id === id);
-      if (!verse) return;
-
-      if (action === "open") {
-        state.currentVerseId = id;
-        state.activeTab = "today";
-        renderAll();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (action === "copy") {
-        copyText(`«${verse.text}» — ${verse.ref} (RVR1960)`);
-      } else if (action === "fav") {
-        toggleFavorite(id);
-      }
-    }
-
-    // Eventos principales
-    function activateTab(key, moveFocus = false) {
-      state.activeTab = key;
-      renderTabs();
-      if (moveFocus) {
-        const tabMap = { today: el.tabToday, explore: el.tabExplore, favorites: el.tabFavorites };
-        tabMap[key].focus();
-      }
-    }
-
-    el.tabToday.addEventListener("click", () => activateTab("today"));
-    el.tabExplore.addEventListener("click", () => activateTab("explore"));
-    el.tabFavorites.addEventListener("click", () => activateTab("favorites"));
-    el.mobileTabToday.addEventListener("click", () => activateTab("today"));
-    el.mobileTabExplore.addEventListener("click", () => activateTab("explore"));
-    el.mobileTabFavorites.addEventListener("click", () => activateTab("favorites"));
-
-    document.getElementById("tab-list").addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-      const tabs = ["today", "explore", "favorites"];
-      const currentIndex = tabs.indexOf(state.activeTab);
-      let nextIndex = currentIndex;
-      if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
-      if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
-      if (event.key === "Home") nextIndex = 0;
-      if (event.key === "End") nextIndex = tabs.length - 1;
-      event.preventDefault();
-      activateTab(tabs[nextIndex], true);
-    });
-
-    el.btnBackToday.addEventListener("click", () => {
-      state.currentVerseId = dailyVerseId;
-      renderMainVerse();
-    });
-
-    el.btnRandomMain.addEventListener("click", () => {
-      const pool = VERSES.filter((v) => v.id !== state.currentVerseId);
-      const next = pool[Math.floor(Math.random() * pool.length)];
-      state.currentVerseId = next.id;
-      el.mainCard.classList.remove("fade-in");
-      void el.mainCard.offsetWidth;
-      el.mainCard.classList.add("fade-in");
-      renderMainVerse();
-    });
-
-    el.btnFavMain.addEventListener("click", () => {
-      toggleFavorite(state.currentVerseId);
-    });
-
-    el.btnCopyMain.addEventListener("click", () => {
-      const verse = VERSES.find((v) => v.id === state.currentVerseId) || VERSES[dailyIndex];
-      copyText(`«${verse.text}» — ${verse.ref} (RVR1960)`);
-    });
-
-    el.btnShareMain.addEventListener("click", () => {
-      const verse = VERSES.find((v) => v.id === state.currentVerseId) || VERSES[dailyIndex];
-      const formatted = `«${verse.text}» — ${verse.ref} (RVR1960)`;
-      if (navigator.share) {
-        navigator.share({
-          title: `Versículo del día — ${verse.ref}`,
-          text: formatted
-        }).catch(() => {});
-      } else {
-        copyText(formatted);
-      }
-    });
-
-    let noteSaveTimer = null;
-    function savePersonalNote(showConfirmation = true, verseId = state.currentVerseId) {
-      const val = el.personalNote.value.trim();
-      if (val) {
-        state.notes[verseId] = val;
-      } else {
-        delete state.notes[verseId];
-      }
-      saveStorage("vd_notes", state.notes);
-      if (showConfirmation) {
-        el.noteSavedHint.classList.remove("opacity-0");
-        el.noteSavedHint.classList.add("opacity-100");
-        setTimeout(() => {
-          el.noteSavedHint.classList.remove("opacity-100");
-          el.noteSavedHint.classList.add("opacity-0");
-        }, 1800);
-        showToast("Nota guardada");
-      }
-    }
-
-    el.btnSaveNote.addEventListener("click", () => savePersonalNote(true));
-    el.personalNote.addEventListener("input", () => {
-      const verseId = state.currentVerseId;
-      if (noteSaveTimer) clearTimeout(noteSaveTimer);
-      noteSaveTimer = setTimeout(() => savePersonalNote(false, verseId), 500);
-    });
-
-    el.searchInput.addEventListener("input", (e) => {
-      state.searchQuery = e.target.value;
-      renderExplore();
-    });
-
-    el.btnTheme.addEventListener("click", () => {
-      state.darkMode = !state.darkMode;
-      saveStorage("vd_dark", state.darkMode);
-      applyTheme();
-    });
-
-    el.btnFontInc.addEventListener("click", () => {
-      if (state.fontIndex < FONT_SIZES.length - 1) {
-        state.fontIndex += 1;
-        saveStorage("vd_font_idx", state.fontIndex);
-        applyFontSize();
-      }
-    });
-
-    el.btnFontDec.addEventListener("click", () => {
-      if (state.fontIndex > 0) {
-        state.fontIndex -= 1;
-        saveStorage("vd_font_idx", state.fontIndex);
-        applyFontSize();
-      }
-    });
-
-    el.exploreGrid.addEventListener("click", handleGridClick);
-    el.favoritesGrid.addEventListener("click", handleGridClick);
-
-    let deferredInstallPrompt = null;
-    window.addEventListener("beforeinstallprompt", (event) => {
-      event.preventDefault();
-      deferredInstallPrompt = event;
-      el.btnInstall.style.display = "inline-flex";
-    });
-
-    el.btnInstall.addEventListener("click", async () => {
-      if (!deferredInstallPrompt) {
-        if (isIOS) {
-          showToast("Pulsa Compartir y luego 'Agregar a Inicio'");
-        } else {
-          showToast("Abre el menú del navegador y elige 'Agregar a inicio'");
-        }
-        return;
-      }
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      el.btnInstall.style.display = "none";
-    });
-
-    window.addEventListener("appinstalled", () => {
-      el.btnInstall.style.display = "none";
-      showToast("Palabra Diaria instalada");
-    });
-
-    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
-      window.navigator.standalone === true;
-    if (isIOS && !isStandalone) {
-      el.btnInstall.style.display = "inline-flex";
-    }
-
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
       });
     }
+  </script>
 
-    // Inicialización
-    renderDate();
-    renderAll();
+  <script>
+    (function () {
+      const STORAGE_KEY = 'corazon_compromisos_v1';
+
+      const DEFAULT_STATE = {
+        headline: 'Para volver a ganarme tu corazón, tengo que:',
+        subtitle: 'No basta con decirlo; cada punto aquí es un compromiso real que quiero cumplir contigo, paso a paso.',
+        letterBody: 'Sé que los hechos valen mil veces más que cualquier promesa escrita. No te pido que olvides de golpe, sino que me dejes demostrarte cada día que tu paz, tu risa y tu corazón son mi prioridad.',
+        signature: '— Con todo mi cariño, siempre tuyo.',
+        messages: [
+          {
+            id: 'm1',
+            label: 'Directo y sincero',
+            text: 'Quiero que te quede algo muy claro: no hay nadie más a quien quiera, ni nadie con quien me imagine compartiendo mi vida. Eres el amor de mi vida, y aunque me toque demostrarlo mil veces, no voy a dejar de elegirte.'
+          },
+          {
+            id: 'm2',
+            label: 'Desde el corazón',
+            text: 'No necesito buscar en ningún otro lado lo que ya encontré contigo. Eres el amor de mi vida, y mi único propósito es volver a ganarme tu confianza y tu corazón, porque contigo lo tengo todo.'
+          },
+          {
+            id: 'm3',
+            label: 'Para recordar cada día',
+            text: 'Solo quería recordarte que no hay nadie más para mí. Eres el amor de mi vida, hoy y siempre.'
+          },
+          {
+            id: 'm4',
+            label: 'Promesa serena',
+            text: 'Pueden pasar mil días y mil personas, pero mi corazón ya sabe dónde pertenece. No quiero a nadie más que a ti; eres el amor de mi vida y el lugar al que siempre quiero volver.'
+          }
+        ],
+        promises: [
+          {
+            id: 'p1',
+            title: 'Escucharte sin ponerme a la defensiva',
+            note: 'Entender primero cómo te sientes antes de buscar una explicación o una excusa.',
+            checked: false
+          },
+          {
+            id: 'p2',
+            title: 'Demostrar con hechos lo que prometo con palabras',
+            note: 'Que la constancia sea la prueba más clara de cuánto me importas.',
+            checked: false
+          },
+          {
+            id: 'p3',
+            title: 'Cuidar los pequeños detalles de todos los días',
+            note: 'No esperar a una fecha especial para recordarte lo valiosa que eres para mí.',
+            checked: false
+          },
+          {
+            id: 'p4',
+            title: 'Tener paciencia y calma en los momentos difíciles',
+            note: 'Elegir el diálogo y el abrazo por encima del orgullo.',
+            checked: false
+          },
+          {
+            id: 'p5',
+            title: 'Hablar siempre con la verdad y el corazón abierto',
+            note: 'Construir un espacio seguro donde la confianza vuelva a sentirse ligera.',
+            checked: false
+          },
+          {
+            id: 'p6',
+            title: 'Hacerte sonreír y cuidar tu paz cada día',
+            note: 'Ser un lugar tranquilo al que siempre quieras volver.',
+            checked: false
+          }
+        ]
+      };
+
+      let state = loadState();
+      let isEditMode = false;
+      let soundEnabled = false;
+      let audioCtx = null;
+
+      // DOM elements
+      const promisesList = document.getElementById('promisesList');
+      const messagesGrid = document.getElementById('messagesGrid');
+      const progressText = document.getElementById('progressText');
+      const progressBar = document.getElementById('progressBar');
+      const modeToggleBtn = document.getElementById('modeToggleBtn');
+      const modeLabel = document.getElementById('modeLabel');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundLabel = document.getElementById('soundLabel');
+      const soundIconOff = document.getElementById('soundIconOff');
+      const soundIconOn = document.getElementById('soundIconOn');
+
+      const headlineDisplay = document.getElementById('headlineDisplay');
+      const headlineEditWrap = document.getElementById('headlineEditWrap');
+      const headlineInput = document.getElementById('headlineInput');
+
+      const subtitleDisplay = document.getElementById('subtitleDisplay');
+      const subtitleEditWrap = document.getElementById('subtitleEditWrap');
+      const subtitleInput = document.getElementById('subtitleInput');
+
+      const addPromiseForm = document.getElementById('addPromiseForm');
+      const newPromiseTitle = document.getElementById('newPromiseTitle');
+      const newPromiseNote = document.getElementById('newPromiseNote');
+
+      const sealSection = document.getElementById('sealSection');
+      const sealPromptBox = document.getElementById('sealPromptBox');
+      const sealHint = document.getElementById('sealHint');
+      const openSealBtn = document.getElementById('openSealBtn');
+      const closingLetter = document.getElementById('closingLetter');
+      const closeLetterBtn = document.getElementById('closeLetterBtn');
+
+      const letterBodyDisplay = document.getElementById('letterBodyDisplay');
+      const letterEditWrap = document.getElementById('letterEditWrap');
+      const letterBodyInput = document.getElementById('letterBodyInput');
+      const signatureDisplay = document.getElementById('signatureDisplay');
+      const signatureInput = document.getElementById('signatureInput');
+
+      const copyTextBtn = document.getElementById('copyTextBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const toast = document.getElementById('toast');
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.promises)) {
+              return { ...DEFAULT_STATE, ...parsed, messages: Array.isArray(parsed.messages) && parsed.messages.length ? parsed.messages : DEFAULT_STATE.messages };
+            }
+          }
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2400);
+      }
+
+      let youtubePlayer = null;
+      let youtubeReady = false;
+
+      window.onYouTubeIframeAPIReady = function () {
+        youtubeReady = true;
+        if (soundEnabled) startBackgroundMusic();
+      };
+
+      function createMusicPlayer() {
+        if (!youtubeReady || !window.YT || !window.YT.Player) return false;
+        if (youtubePlayer) return true;
+
+        youtubePlayer = new YT.Player('musicPlayer', {
+          height: '1',
+          width: '1',
+          videoId: '3sur4BmjQt8',
+          playerVars: {
+            autoplay: 1,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            loop: 1,
+            modestbranding: 1,
+            playlist: '3sur4BmjQt8',
+            playsinline: 1,
+            rel: 0
+          },
+          events: {
+            onReady: function (event) {
+              event.target.setVolume(45);
+              if (soundEnabled) event.target.playVideo();
+            }
+          }
+        });
+        return true;
+      }
+
+      function startBackgroundMusic() {
+        if (youtubePlayer && typeof youtubePlayer.playVideo === 'function') {
+          youtubePlayer.playVideo();
+        } else {
+          createMusicPlayer();
+        }
+      }
+
+      function stopBackgroundMusic() {
+        if (youtubePlayer && typeof youtubePlayer.pauseVideo === 'function') {
+          youtubePlayer.pauseVideo();
+        }
+      }
+
+      function playSoftTone(freq, duration = 0.25) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {
+          // Ignore audio errors
+        }
+      }
+
+      function spawnPetals() {
+        const colors = ['#9f3a4b', '#d47a88', '#5c7260', '#e3b5bc'];
+        for (let i = 0; i < 10; i++) {
+          const el = document.createElement('span');
+          el.className = 'petal-particle';
+          el.style.left = (20 + Math.random() * 60) + '%';
+          el.style.top = '10px';
+          el.style.width = '8px';
+          el.style.height = '12px';
+          el.style.borderRadius = '8px 0 8px 0';
+          el.style.backgroundColor = colors[i % colors.length];
+          el.style.animationDelay = (Math.random() * 0.4) + 's';
+          sealSection.appendChild(el);
+          setTimeout(() => el.remove(), 2900);
+        }
+      }
+
+      function renderHeaderAndLetter() {
+        headlineDisplay.textContent = state.headline;
+        headlineInput.value = state.headline;
+
+        subtitleDisplay.textContent = state.subtitle;
+        subtitleInput.value = state.subtitle;
+
+        letterBodyDisplay.textContent = state.letterBody;
+        letterBodyInput.value = state.letterBody;
+
+        signatureDisplay.textContent = state.signature;
+        signatureInput.value = state.signature;
+
+        headlineDisplay.classList.toggle('hidden', isEditMode);
+        headlineEditWrap.classList.toggle('hidden', !isEditMode);
+
+        subtitleDisplay.classList.toggle('hidden', isEditMode);
+        subtitleEditWrap.classList.toggle('hidden', !isEditMode);
+
+        addPromiseForm.classList.toggle('hidden', !isEditMode);
+
+        letterBodyDisplay.classList.toggle('hidden', isEditMode);
+        signatureDisplay.classList.toggle('hidden', isEditMode);
+        letterEditWrap.classList.toggle('hidden', !isEditMode);
+
+        modeLabel.textContent = isEditMode ? 'Ver carta' : 'Personalizar';
+      }
+
+      function renderProgress() {
+        const total = state.promises.length;
+        const checked = state.promises.filter(p => p.checked).length;
+        const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+
+        progressText.textContent = `${checked} de ${total}`;
+        progressBar.style.width = `${pct}%`;
+
+        if (total > 0 && checked === total) {
+          sealHint.textContent = 'Todos los compromisos están marcados. Ya puedes abrir la nota final.';
+          sealHint.classList.add('text-[#9f3a4b]', 'font-medium');
+        } else {
+          sealHint.textContent = 'Marca los compromisos arriba o abre el sello cuando quieras leer el cierre.';
+          sealHint.classList.remove('text-[#9f3a4b]', 'font-medium');
+        }
+      }
+
+      function renderMessages() {
+        messagesGrid.innerHTML = '';
+        state.messages.forEach((msg) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-[#eadfd6] bg-[#fbf7f2] p-4 sm:p-5 flex flex-col justify-between';
+
+          if (isEditMode) {
+            card.innerHTML = `
+              <div class="space-y-2">
+                <input
+                  type="text"
+                  data-edit-msg-label="${msg.id}"
+                  class="w-full text-xs font-semibold uppercase tracking-wider text-[#9f3a4b] bg-white border border-[#eadfd6] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#9f3a4b]"
+                  value="${escapeAttr(msg.label)}"
+                />
+                <textarea
+                  rows="4"
+                  data-edit-msg-text="${msg.id}"
+                  class="w-full text-sm text-[#2c2123] bg-white border border-[#eadfd6] rounded-lg px-3 py-2 focus:outline-none focus:border-[#9f3a4b] leading-relaxed"
+                >${escapeHtml(msg.text)}</textarea>
+              </div>
+            `;
+          } else {
+            card.innerHTML = `
+              <div>
+                <div class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9f3a4b] mb-2">
+                  <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                  <span>${escapeHtml(msg.label)}</span>
+                </div>
+                <p class="font-serif-editorial text-lg sm:text-[1.18rem] leading-relaxed text-[#2c2123] italic">
+                  «${escapeHtml(msg.text)}»
+                </p>
+              </div>
+            `;
+          }
+          messagesGrid.appendChild(card);
+        });
+      }
+
+      function renderPromises() {
+        promisesList.innerHTML = '';
+
+        if (state.promises.length === 0) {
+          const empty = document.createElement('li');
+          empty.className = 'text-center py-6 text-sm text-[#6e5c60] bg-[#fbf7f2] rounded-2xl border border-[#eadfd6]';
+          empty.textContent = 'Aún no hay compromisos en la lista. Activa "Personalizar" para agregar uno.';
+          promisesList.appendChild(empty);
+          renderProgress();
+          return;
+        }
+
+        state.promises.forEach((item, index) => {
+          const li = document.createElement('li');
+          li.className = `promise-item rounded-2xl border border-[#eadfd6] bg-[#fffdf9] p-4 sm:p-5 ${item.checked ? 'is-checked' : ''}`;
+
+          if (isEditMode) {
+            li.innerHTML = `
+              <div class="flex items-start gap-3">
+                <span class="mt-1 text-xs font-semibold text-[#9f3a4b] w-5 shrink-0">${index + 1}.</span>
+                <div class="flex-1 space-y-2">
+                  <input
+                    type="text"
+                    data-edit-title="${item.id}"
+                    class="w-full text-sm font-medium text-[#2c2123] bg-[#fbf7f2] border border-[#eadfd6] rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#9f3a4b]"
+                    value="${escapeAttr(item.title)}"
+                  />
+                  <input
+                    type="text"
+                    data-edit-note="${item.id}"
+                    placeholder="Detalle opcional..."
+                    class="w-full text-xs text-[#6e5c60] bg-[#fbf7f2] border border-[#eadfd6] rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#9f3a4b]"
+                    value="${escapeAttr(item.note || '')}"
+                  />
+                </div>
+                <button
+                  type="button"
+                  data-delete-id="${item.id}"
+                  class="text-xs text-[#6e5c60] hover:text-[#9f3a4b] px-2 py-1 rounded-lg hover:bg-[#f5e6e8] transition"
+                  title="Eliminar compromiso"
+                >
+                  Quitar
+                </button>
+              </div>
+            `;
+          } else {
+            li.innerHTML = `
+              <button
+                type="button"
+                data-toggle-id="${item.id}"
+                aria-pressed="${item.checked ? 'true' : 'false'}"
+                class="w-full text-left flex items-start gap-3.5 sm:gap-4 cursor-pointer focus:outline-none"
+              >
+                <span class="heart-check mt-0.5 w-6 h-6 rounded-full border-2 border-[#d9c3b8] flex items-center justify-center shrink-0 text-transparent">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xs font-semibold text-[#9f3a4b]">0${index + 1}</span>
+                    <h2 class="text-sm sm:text-base font-medium text-[#2c2123] leading-snug">
+                      ${escapeHtml(item.title)}
+                    </h2>
+                  </div>
+                  ${item.note ? `<p class="mt-1 text-xs sm:text-sm text-[#6e5c60] leading-relaxed">${escapeHtml(item.note)}</p>` : ''}
+                </div>
+              </button>
+            `;
+          }
+
+          promisesList.appendChild(li);
+        });
+
+        renderProgress();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, '&#39;');
+      }
+
+      // Event Delegation for Promises List
+      promisesList.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-toggle-id]');
+        if (toggleBtn) {
+          const id = toggleBtn.getAttribute('data-toggle-id');
+          const found = state.promises.find(p => p.id === id);
+          if (found) {
+            found.checked = !found.checked;
+            saveState();
+            renderPromises();
+            playSoftTone(found.checked ? 523.25 : 392.0, 0.22);
+          }
+          return;
+        }
+
+        const deleteBtn = e.target.closest('[data-delete-id]');
+        if (deleteBtn) {
+          const id = deleteBtn.getAttribute('data-delete-id');
+          state.promises = state.promises.filter(p => p.id !== id);
+          saveState();
+          renderPromises();
+          showToast('Compromiso eliminado');
+        }
+      });
+
+      promisesList.addEventListener('input', (e) => {
+        const titleId = e.target.getAttribute('data-edit-title');
+        if (titleId) {
+          const found = state.promises.find(p => p.id === titleId);
+          if (found) {
+            found.title = e.target.value;
+            saveState();
+          }
+          return;
+        }
+
+        const noteId = e.target.getAttribute('data-edit-note');
+        if (noteId) {
+          const found = state.promises.find(p => p.id === noteId);
+          if (found) {
+            found.note = e.target.value;
+            saveState();
+          }
+        }
+      });
+
+      // Header & Letter live editing
+      headlineInput.addEventListener('input', () => {
+        state.headline = headlineInput.value;
+        saveState();
+      });
+
+      subtitleInput.addEventListener('input', () => {
+        state.subtitle = subtitleInput.value;
+        saveState();
+      });
+
+      letterBodyInput.addEventListener('input', () => {
+        state.letterBody = letterBodyInput.value;
+        saveState();
+      });
+
+      signatureInput.addEventListener('input', () => {
+        state.signature = signatureInput.value;
+        saveState();
+      });
+
+      // Add new promise
+      addPromiseForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = newPromiseTitle.value.trim();
+        if (!title) return;
+        const note = newPromiseNote.value.trim();
+        state.promises.push({
+          id: 'p_' + Date.now(),
+          title,
+          note,
+          checked: false
+        });
+        newPromiseTitle.value = '';
+        newPromiseNote.value = '';
+        saveState();
+        renderPromises();
+        showToast('Compromiso agregado');
+      });
+
+      // Toggle Edit / View Mode
+      modeToggleBtn.addEventListener('click', () => {
+        isEditMode = !isEditMode;
+        if (isEditMode) {
+          sealPromptBox.classList.add('hidden');
+          closingLetter.classList.remove('hidden');
+        }
+        renderHeaderAndLetter();
+        renderPromises();
+        renderMessages();
+      });
+
+      // Background Music Toggle
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+        soundLabel.textContent = soundEnabled ? 'Música: On' : 'Música: Off';
+        soundIconOff.classList.toggle('hidden', soundEnabled);
+        soundIconOn.classList.toggle('hidden', !soundEnabled);
+        if (soundEnabled) {
+          startBackgroundMusic();
+          showToast('Música de fondo activada');
+        } else {
+          stopBackgroundMusic();
+          showToast('Música pausada');
+        }
+      });
+
+      // Open / Close Seal
+      openSealBtn.addEventListener('click', () => {
+        sealPromptBox.classList.add('hidden');
+        closingLetter.classList.remove('hidden');
+        playSoftTone(659.25, 0.38);
+        spawnPetals();
+      });
+
+      closeLetterBtn.addEventListener('click', () => {
+        closingLetter.classList.add('hidden');
+        sealPromptBox.classList.remove('hidden');
+      });
+
+      // Copy full text
+      copyTextBtn.addEventListener('click', () => {
+        const lines = [
+          state.headline,
+          '',
+          ...state.promises.map((p, i) => `${i + 1}. ${p.title}${p.note ? ' — ' + p.note : ''}`),
+          '',
+          'Lo que quiero que sepas:',
+          ...state.messages.map(m => `• ${m.label}: «${m.text}»`),
+          '',
+          state.letterBody,
+          state.signature
+        ].join('\n');
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines).then(() => {
+            showToast('Texto copiado al portapapeles');
+          }).catch(() => fallbackCopy(lines));
+        } else {
+          fallbackCopy(lines);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Texto copiado al portapapeles');
+        } catch (e) {
+          showToast('No se pudo copiar automáticamente');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Reset checks
+      resetBtn.addEventListener('click', () => {
+        state.promises.forEach(p => { p.checked = false; });
+        saveState();
+        renderPromises();
+        if (!isEditMode) {
+          closingLetter.classList.add('hidden');
+          sealPromptBox.classList.remove('hidden');
+        }
+        showToast('Marcas reiniciadas');
+      });
+
+      messagesGrid.addEventListener('input', (e) => {
+        const labelId = e.target.getAttribute('data-edit-msg-label');
+        if (labelId) {
+          const found = state.messages.find(m => m.id === labelId);
+          if (found) {
+            found.label = e.target.value;
+            saveState();
+          }
+          return;
+        }
+        const textId = e.target.getAttribute('data-edit-msg-text');
+        if (textId) {
+          const found = state.messages.find(m => m.id === textId);
+          if (found) {
+            found.text = e.target.value;
+            saveState();
+          }
+        }
+      });
+
+      // Initial render
+      renderHeaderAndLetter();
+      renderPromises();
+      renderMessages();
+    })();
   </script>
 </body>
 </html>
