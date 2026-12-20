@@ -1,1087 +1,1234 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#9f3a4b" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#a63b49" />
+  <meta name="description" content="Mi Roma, mi destino: una historia de amor en fotos, promesas y el hilo rojo que nos une." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Mi Carta" />
-  <meta name="application-name" content="Mi Carta de Amor" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nuestra historia" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>Para volver a ganarme tu corazón</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://www.youtube.com/iframe_api"></script>
+  <title>¿Por qué quiero ser tu esposo? · Mi Roma, mi destino</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-paper: #fbf7f2;
-      --bg-card: #fffdf9;
-      --ink: #2c2123;
-      --ink-muted: #6e5c60;
-      --accent: #9f3a4b;
-      --accent-soft: #f5e6e8;
-      --accent-hover: #822c3b;
-      --sage: #5c7260;
-      --border: #eadfd6;
+      color-scheme: light;
+      --ink: #382622;
+      --muted: #82736b;
+      --rose: #a63b49;
+      --gold: #b28a58;
+      --cream: #fbf7f1;
+      --line: #e9ded2;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", system-ui, sans-serif;
     }
+
+    * { box-sizing: border-box; }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-paper);
-      color: var(--ink);
-      background-image:
-        radial-gradient(circle at 8% 12%, rgba(238, 170, 177, 0.22) 0%, transparent 28%),
-        radial-gradient(circle at 92% 18%, rgba(167, 183, 143, 0.18) 0%, transparent 24%),
-        radial-gradient(circle at 86% 88%, rgba(159, 58, 75, 0.09) 0%, transparent 32%),
-        linear-gradient(135deg, #fffaf7 0%, #f8f1ea 100%);
       min-height: 100vh;
       min-height: 100dvh;
-      position: relative;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 5% 5%, rgba(198, 104, 115, .17), transparent 33rem),
+        radial-gradient(ellipse at 100% 85%, rgba(180, 119, 123, .2), transparent 30rem),
+        var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      padding: max(16px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
     }
 
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      z-index: -1;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      filter: blur(48px);
-      opacity: 0.24;
-      pointer-events: none;
+    button, a { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #d99587; outline-offset: 3px; }
+
+    .app {
+      width: min(100%, 520px);
+      margin: 0 auto;
+      padding-bottom: 12px;
     }
 
-    body::before {
-      left: -120px;
-      bottom: -100px;
-      background: #dca0a8;
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 2px 2px 18px;
     }
 
-    body::after {
-      right: -140px;
-      top: 18%;
-      background: #aab89a;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--rose);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
     }
 
-    .font-serif-editorial {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
+    .thread-heart { display: block; width: 27px; height: 27px; }
 
-    .paper-card {
-      background-color: var(--bg-card);
-      border: 1px solid rgba(224, 207, 193, 0.9);
-      box-shadow: 0 24px 70px -28px rgba(92, 54, 63, 0.28);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(245, 230, 232, 0.55), transparent 18%),
-        linear-gradient(135deg, rgba(255,255,255,0.78), rgba(255,253,249,0.95));
-    }
-
-    header {
-      -webkit-backdrop-filter: blur(14px);
+    .thread-bridge {
+      position: sticky;
+      z-index: 10;
+      top: max(5px, env(safe-area-inset-top));
+      margin: 0 0 20px;
+      padding: 11px 15px 8px;
+      border: 1px solid rgba(166, 59, 73, .18);
+      border-radius: 17px;
+      background: rgba(255, 253, 249, .94);
+      box-shadow: 0 8px 24px rgba(68, 42, 34, .1);
       backdrop-filter: blur(14px);
     }
-
-    .floral-corner {
+    .bridge-heading, .bridge-names {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .bridge-heading {
+      color: var(--rose);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .bridge-action {
+      padding: 5px 9px;
+      border: 1px solid rgba(166, 59, 73, .2);
+      border-radius: 999px;
+      color: var(--rose);
+      background: #fffaf7;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .bridge-names {
+      margin: 7px 4px 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 14px;
+      font-style: italic;
+    }
+    .bridge-track {
+      position: relative;
+      height: 21px;
+      margin: 0 5px;
+    }
+    .bridge-braid {
       position: absolute;
-      width: 150px;
-      height: 150px;
-      pointer-events: none;
-      opacity: 0.42;
-      color: #9f3a4b;
-      transition: opacity 0.3s ease;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
     }
-
-    .floral-corner.top-right {
-      right: -18px;
-      top: -20px;
-      transform: rotate(12deg);
+    .bridge-braid path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
-
-    .floral-corner.bottom-left {
-      left: -22px;
-      bottom: -24px;
-      transform: rotate(196deg);
-      color: #718064;
-    }
-
-    @media (max-width: 640px) {
-      .floral-corner {
-        width: 112px;
-        height: 112px;
-        opacity: 0.28;
-      }
-    }
-
-    .promise-item {
-      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .promise-item:hover {
-      transform: translateY(-1px);
-      border-color: #d9c3b8;
-    }
-
-    .promise-item.is-checked {
-      background-color: #fdf8f8;
-      border-color: rgba(159, 58, 75, 0.35);
-    }
-
-    .heart-check {
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .promise-item.is-checked .heart-check {
-      transform: scale(1.06);
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .wax-seal-btn {
-      background: radial-gradient(circle at 32% 30%, #b84a5c 0%, #8f2d3e 65%, #6e1f2d 100%);
-      box-shadow: 0 8px 20px -4px rgba(143, 45, 62, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.25);
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, opacity 0.25s ease;
-    }
-
-    .wax-seal-btn:hover:not(:disabled) {
-      transform: scale(1.04) translateY(-1px);
-      box-shadow: 0 12px 24px -4px rgba(143, 45, 62, 0.52), inset 0 2px 4px rgba(255, 255, 255, 0.3);
-    }
-
-    .wax-seal-btn:active:not(:disabled) {
-      transform: scale(0.97);
-    }
-
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .reveal-anim {
-      animation: fadeSlideUp 0.45s ease forwards;
-    }
-
-    @keyframes floatPetal {
-      0% {
-        transform: translateY(-10px) rotate(0deg);
-        opacity: 0;
-      }
-      20% {
-        opacity: 0.7;
-      }
-      100% {
-        transform: translateY(110px) rotate(45deg);
-        opacity: 0;
-      }
-    }
-
-    .petal-particle {
+    .bridge-braid-guide { stroke: #ead9d0; stroke-width: 1.4; }
+    .bridge-braid-active { stroke-width: 2.2; filter: drop-shadow(0 0 2px rgba(166, 59, 73, .28)); }
+    .bridge-braid-active.strand-one { stroke: #a63b49; }
+    .bridge-braid-active.strand-two { stroke: #df7778; }
+    .bridge-braid-active.strand-three { stroke: #b28a58; }
+    .bridge-node {
       position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      transform: translate(-50%, -50%);
+      border: 2px solid #fffdf9;
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 0 1px var(--rose), 0 0 9px rgba(166, 59, 73, .3);
+      transition: left .35s ease;
+    }
+    .bridge-node.rosa { background: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 9px rgba(178, 138, 88, .3); }
+    .bridge-heart {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(.7);
+      color: var(--rose);
+      opacity: .35;
+      text-shadow: 0 0 12px rgba(166, 59, 73, .55);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .bridge-heart.is-near { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+    .bridge-message {
+      margin: 0;
+      color: var(--muted);
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .quiet-button {
+      min-height: 42px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255, 253, 249, .78);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background .2s, transform .2s;
+    }
+    .quiet-button:active, .arrow:active { transform: scale(.97); }
+
+    .intro { text-align: center; margin: 0 auto 18px; }
+    .eyebrow {
+      margin: 0 0 5px;
+      color: var(--rose);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(35px, 9vw, 49px);
+      font-weight: 600;
+      letter-spacing: -.025em;
+      line-height: .97;
+    }
+    .hero-destiny {
+      margin: 9px 0 0;
+      color: var(--rose);
+      font-family: var(--serif);
+      font-size: clamp(25px, 6vw, 32px);
+      font-style: italic;
+      font-weight: 600;
+    }
+    .intro-note {
+      max-width: 325px;
+      margin: 10px auto 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .astrolabe-art {
+      display: block;
+      width: min(100%, 300px);
+      height: auto;
+      margin: 8px auto 0;
+      overflow: visible;
+    }
+    .astrolabe-art .arch, .astrolabe-art .orbit, .astrolabe-art .dial,
+    .astrolabe-art .tick, .astrolabe-art .thread-path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .astrolabe-art .arch, .astrolabe-art .orbit, .astrolabe-art .dial, .astrolabe-art .tick { stroke: var(--gold); }
+    .astrolabe-art .arch { stroke-width: 2; }
+    .astrolabe-art .orbit { opacity: .46; stroke-width: 1; }
+    .astrolabe-art .dial { opacity: .58; stroke-width: 1; }
+    .astrolabe-art .tick { opacity: .65; stroke-width: 1.3; }
+    .astrolabe-art .thread-path { stroke: var(--rose); stroke-width: 2.4; filter: drop-shadow(0 1px 3px rgba(166,59,73,.28)); }
+    .astrolabe-art .star { fill: var(--gold); }
+    .astrolabe-art .heart { fill: #f7e5e3; stroke: var(--rose); stroke-width: 2; }
+
+    .station-nav {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2px;
+      margin: 0 0 27px;
+      padding: 0 0 3px;
+    }
+    .station-nav::before {
+      position: absolute;
+      z-index: 0;
+      top: 15px;
+      right: 10%;
+      left: 10%;
+      height: 1px;
+      background: rgba(166, 59, 73, .38);
+      content: "";
+    }
+    .station-link {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      text-align: center;
+      text-decoration: none;
+      font-size: 9px;
+      font-weight: 600;
+    }
+    .station-number {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid rgba(166, 59, 73, .32);
+      border-radius: 50%;
+      color: var(--rose);
+      background: var(--cream);
+      font-family: var(--serif);
+      font-size: 13px;
+    }
+    .station-link:hover, .station-link:focus-visible { color: var(--rose); }
+    .station-link:hover .station-number { color: white; background: var(--rose); }
+    .station-section { scroll-margin-top: 150px; }
+    .station-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      color: var(--rose);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .station-heading span {
+      display: grid;
+      width: 27px;
+      height: 27px;
+      flex: 0 0 27px;
+      place-items: center;
+      border: 1px solid rgba(166, 59, 73, .3);
+      border-radius: 50%;
+      background: #fffaf7;
+      font-family: var(--serif);
+      font-size: 14px;
+    }
+    .song-feature {
+      margin: 0 0 29px;
+      padding: 20px;
+      border: 1px solid rgba(178, 138, 88, .35);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fffdfa, #f8eee5);
+      box-shadow: 0 13px 34px rgba(68, 42, 34, .09);
+      text-align: center;
+    }
+    .song-feature .eyebrow { margin-bottom: 4px; }
+    .song-feature h2 {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+    }
+    .song-feature > p:not(.eyebrow) {
+      margin: 0 0 13px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .song-feature > p.song-help { margin-top: 8px; margin-bottom: 0; font-size: 11px; }
+    .mi-roma-card {
+      position: relative;
+      overflow: hidden;
+      margin: 28px 0;
+      padding: 23px 22px;
+      border: 1px solid rgba(178, 138, 88, .3);
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fffdf9, #f5e9dd);
+      box-shadow: 0 12px 30px rgba(68, 42, 34, .07);
+    }
+    .mi-roma-card::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 3px;
+      background: linear-gradient(var(--rose), var(--gold));
+      content: "";
+    }
+    .mi-roma-card h2 {
+      margin: 0 0 7px;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .mi-roma-card p:last-child {
+      margin: 0;
+      color: #675650;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-style: italic;
+      line-height: 1.45;
+    }
+    .promises {
+      margin: 28px 2px;
+      padding: 20px;
+      border: 1px solid rgba(166, 59, 73, .14);
+      border-radius: 20px;
+      background: rgba(255, 253, 249, .65);
+    }
+    .promises h2 {
+      margin: 0 0 5px;
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 600;
+    }
+    .promises-intro {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .promise-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .promise-tab {
+      min-height: 40px;
+      padding: 8px 9px;
+      border: 1px solid rgba(166, 59, 73, .18);
+      border-radius: 12px;
+      color: var(--muted);
+      background: #fffdfa;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      transition: color .2s, background .2s, border-color .2s;
+    }
+    .promise-tab[aria-selected="true"] { border-color: var(--rose); color: white; background: var(--rose); }
+    .promise-display {
+      min-height: 94px;
+      margin-top: 11px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #f7eee8;
+    }
+    .promise-display strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .promise-display p {
+      margin: 0;
+      color: #51403b;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    .memory-card {
+      overflow: hidden;
+      border: 1px solid rgba(166, 59, 73, .19);
+      border-radius: 25px;
+      background: #e6d9cd;
+      box-shadow: 0 22px 55px rgba(68, 42, 34, .16), 0 0 0 4px rgba(166, 59, 73, .045), 0 2px 8px rgba(68, 42, 34, .08);
+    }
+
+    .photo-wrap {
+      position: relative;
+      height: min(53vh, 490px);
+      min-height: 310px;
+      overflow: hidden;
+      background: #d6c6b8;
+      touch-action: pan-y;
+    }
+
+    .photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 43%;
+      animation: reveal .45s ease both;
+    }
+
+    @keyframes reveal {
+      from { opacity: .55; transform: scale(1.025); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .photo-shade {
+      position: absolute;
+      inset: 45% 0 0;
       pointer-events: none;
-      animation: floatPetal 2.4s ease-out forwards;
+      background: linear-gradient(transparent, rgba(28, 19, 17, .46));
+    }
+
+    .photo-count {
+      position: absolute;
+      right: 14px;
+      bottom: 13px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, .32);
+      border-radius: 99px;
+      color: white;
+      background: rgba(35, 26, 23, .36);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+
+    .story-copy { padding: 19px 21px 16px; }
+    .story-kicker {
+      margin: 0 0 5px;
+      color: var(--rose);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .story-title {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: clamp(25px, 6vw, 31px);
+      font-weight: 600;
+      line-height: 1;
+    }
+    .story-poem {
+      min-height: 48px;
+      margin: 0;
+      color: #675650;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 48px 1fr 48px;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px 16px;
+    }
+    .arrow {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink);
+      background: #fffdf9;
+      cursor: pointer;
+      font-size: 21px;
+      transition: transform .18s, background .18s;
+    }
+    .arrow:hover { background: #f7eae5; }
+    .progress-area { min-width: 0; text-align: center; }
+    .progress-track {
+      height: 3px;
+      overflow: hidden;
+      border-radius: 9px;
+      background: #ebdfd4;
+    }
+    .progress-fill {
+      width: 11.11%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--rose);
+      transition: width .3s ease;
+    }
+    .dots {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 11px;
+    }
+    .dots::before {
+      position: absolute;
+      z-index: 0;
+      top: 3px;
+      right: 3px;
+      left: 3px;
+      height: 1px;
+      background: rgba(166, 59, 73, .45);
+      content: "";
+    }
+    .dot {
+      position: relative;
+      z-index: 1;
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--cream);
+      background: #d8c8bc;
+      cursor: pointer;
+      transition: width .2s, background .2s;
+    }
+    .dot[aria-current="true"] { flex-basis: 20px; width: 20px; border-radius: 8px; background: var(--rose); }
+
+    .thread-rule {
+      display: block;
+      width: min(100%, 360px);
+      height: 58px;
+      margin: 15px auto 18px;
+      overflow: visible;
+    }
+    .thread-rule .thread-shadow {
+      fill: none;
+      stroke: rgba(166, 59, 73, .13);
+      stroke-linecap: round;
+      stroke-width: 7;
+    }
+    .thread-rule path {
+      fill: none;
+      stroke: var(--rose);
+      stroke-linecap: round;
+      stroke-width: 2;
+    }
+    .thread-rule .thread-heart-knot {
+      fill: #f7e5e3;
+      stroke: var(--rose);
+      stroke-width: 2;
+    }
+
+    .verses {
+      margin: 27px 2px 0;
+    }
+    .verses-heading {
+      margin: 0 0 16px;
+      text-align: center;
+    }
+    .verses-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 600;
+    }
+    .verses-heading p:last-child {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .verse-list {
+      position: relative;
+      display: grid;
+      gap: 12px;
+      padding-left: 21px;
+    }
+    .verse-list::before {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 7px;
+      width: 2px;
+      border-radius: 3px;
+      background: linear-gradient(var(--rose), #d68a89 55%, var(--rose));
+      content: "";
+    }
+    .verse-card {
+      position: relative;
+      padding: 15px 17px 14px;
+      border: 1px solid rgba(166, 59, 73, .13);
+      border-radius: 16px;
+      background: rgba(255, 253, 249, .78);
+      box-shadow: 0 7px 20px rgba(68, 42, 34, .045);
+    }
+    .verse-card::before {
+      position: absolute;
+      top: 20px;
+      left: -18px;
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--cream);
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 0 1px var(--rose);
+      content: "";
+    }
+    .verse-card blockquote {
+      margin: 0;
+      color: #51403b;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-style: italic;
+      line-height: 1.3;
+    }
+    .verse-card.long-verse blockquote { font-size: 17px; line-height: 1.42; }
+    .verse-card cite {
+      display: block;
+      margin-top: 8px;
+      color: var(--rose);
+      font-size: 10px;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .song-audio {
+      display: block;
+      width: 100%;
+      margin: 14px 0 0;
+      accent-color: var(--rose);
+    }
+    .song-help {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+    .song-help a { color: var(--rose); font-weight: 600; }
+    .last-poem {
+      position: relative;
+      overflow: hidden;
+      margin-top: 31px;
+      padding: 24px 23px 26px;
+      border: 1px solid rgba(178, 138, 88, .42);
+      border-radius: 22px;
+      background: rgba(255, 253, 249, .72);
+      box-shadow: 0 12px 30px rgba(68, 42, 34, .06);
+      text-align: center;
+    }
+    .last-poem::before {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: linear-gradient(transparent, var(--rose) 18%, var(--rose) 82%, transparent);
+      content: "";
+    }
+    .last-poem .eyebrow { margin-bottom: 5px; }
+    .last-poem h2 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 600;
+    }
+    .last-poem .station-heading { justify-content: center; margin-bottom: 8px; }
+    .last-poem > p:last-child {
+      margin: 0;
+      color: #675650;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-style: italic;
+      line-height: 1.48;
+    }
+    .footer {
+      padding: 12px 0 0;
+      color: #9a8b81;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: .06em;
+    }
+    .toast {
+      position: fixed;
+      z-index: 3;
+      right: 18px;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 18px;
+      width: fit-content;
+      max-width: calc(100% - 36px);
+      margin: auto;
+      padding: 11px 16px;
+      transform: translateY(10px);
+      border-radius: 999px;
+      color: white;
+      background: var(--ink);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      font-size: 12px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-height: 720px) and (min-width: 420px) {
+      .photo-wrap { height: min(48vh, 420px); }
+      .intro { margin-bottom: 12px; }
+      h1 { font-size: 39px; }
+    }
+    @media (max-width: 380px) {
+      .thread-bridge { padding-right: 11px; padding-left: 11px; }
+      .bridge-heading { font-size: 8px; letter-spacing: .12em; }
+      .station-link { font-size: 8px; }
+      .song-feature { padding: 16px; }
+      .mi-roma-card, .promises { padding: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-[#f5e6e8] selection:text-[#822c3b]">
-
-  <div id="musicPlayer" class="fixed -left-[9999px] -top-[9999px] pointer-events-none" aria-hidden="true"></div>
-
-  <!-- Top Controls Bar -->
-  <header class="w-full max-w-3xl mx-auto px-4 pt-5 pb-2 flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center gap-2 text-xs font-medium text-[#6e5c60]">
-      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#f5e6e8] text-[#9f3a4b]">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="thread-heart" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 26C13.5 23.8 6.5 18.1 6.5 12.2a5.2 5.2 0 0 1 9.5-2.9 5.2 5.2 0 0 1 9.5 2.9c0 3.2-2.1 6.2-5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M2 14c3 0 4.5-1.6 6-3.5M21 21c-1.7 2.2-2.5 4.1-1 6 1.2 1.5 3.5 1.1 4.5-.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
         </svg>
-      </span>
-      <span>Nota de compromiso</span>
-    </div>
-
-    <div class="flex items-center gap-2">
-      <button
-        id="soundToggleBtn"
-        type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-[#eadfd6] bg-[#fffdf9] text-[#6e5c60] hover:text-[#2c2123] hover:border-[#d9c3b8] transition"
-        aria-pressed="false"
-        title="Reproducir o pausar Olivia Dean - So Easy (To Fall In Love)"
-      >
-        <svg id="soundIconOff" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-        <svg id="soundIconOn" class="w-3.5 h-3.5 hidden text-[#9f3a4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        </svg>
-        <span id="soundLabel">Música: Off</span>
-      </button>
-
-      <button
-        id="modeToggleBtn"
-        type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-[#eadfd6] bg-[#fffdf9] text-[#2c2123] hover:border-[#9f3a4b] transition"
-      >
-        <svg class="w-3.5 h-3.5 text-[#9f3a4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 20h9"></path>
-          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-        </svg>
-        <span id="modeLabel">Personalizar</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Main Letter Container -->
-  <main class="w-full max-w-3xl mx-auto px-4 py-4 pb-16">
-    <article class="paper-card rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
-      <svg class="floral-corner top-right" viewBox="0 0 150 150" fill="none" aria-hidden="true">
-        <path d="M20 132C48 112 63 86 68 48M67 49C69 31 62 18 50 10M68 49C85 30 100 25 116 27" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M50 10c-13 1-20 9-18 20 12 4 23-3 18-20ZM116 27c-12-8-23-5-29 5 9 9 20 10 29-5ZM68 49c-13-1-23 6-24 17 13 7 24 1 24-17Z" fill="#f3d9dc" stroke="currentColor" stroke-width="1"/>
-        <path d="M25 128c14-17 28-21 42-12-8 16-24 20-42 12ZM51 91c-17-9-31-5-38 8 13 13 27 11 38-8Z" fill="#dfe6d7" stroke="#718064" stroke-width="1"/>
-      </svg>
-      <svg class="floral-corner bottom-left" viewBox="0 0 150 150" fill="none" aria-hidden="true">
-        <path d="M20 132C48 112 63 86 68 48M67 49C69 31 62 18 50 10M68 49C85 30 100 25 116 27" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M50 10c-13 1-20 9-18 20 12 4 23-3 18-20ZM116 27c-12-8-23-5-29 5 9 9 20 10 29-5ZM68 49c-13-1-23 6-24 17 13 7 24 1 24-17Z" fill="#edf1e8" stroke="currentColor" stroke-width="1"/>
-      </svg>
-
-      <!-- Subtle Botanical SVG Accent -->
-      <div class="flex justify-center mb-5" aria-hidden="true">
-        <svg class="w-16 h-12 text-[#9f3a4b] opacity-80" viewBox="0 0 80 56" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M40 50 C40 34, 40 20, 40 12" />
-          <path d="M40 38 C32 36, 26 30, 25 22 C33 23, 38 29, 40 38 Z" fill="rgba(92,114,96,0.12)" stroke="#5c7260" />
-          <path d="M40 34 C48 32, 54 26, 55 18 C47 19, 42 25, 40 34 Z" fill="rgba(92,114,96,0.12)" stroke="#5c7260" />
-          <path d="M40 20 C33 18, 31 9, 36 6 C38 8, 40 11, 40 14 C40 11, 42 8, 44 6 C49 9, 47 18, 40 20 Z" fill="rgba(159,58,75,0.14)" />
-        </svg>
+        <span>Nuestra historia</span>
       </div>
+      <button class="quiet-button" id="installButton" type="button">＋ Añadir a inicio</button>
+    </header>
 
-      <!-- Opening Prompt Header -->
-      <div class="text-center max-w-xl mx-auto mb-8">
-        <p class="text-xs uppercase tracking-[0.2em] text-[#6e5c60] font-medium mb-3">
-          Con el corazón en la mano
-        </p>
-
-        <h1 id="headlineDisplay" class="font-serif-editorial text-3xl sm:text-4xl md:text-[2.6rem] leading-tight font-semibold text-[#2c2123]">
-          Para volver a ganarme tu corazón, tengo que:
-        </h1>
-
-        <div id="headlineEditWrap" class="hidden mt-3">
-          <input
-            id="headlineInput"
-            type="text"
-            class="w-full text-center font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#2c2123] bg-[#fbf7f2] border border-[#d9c3b8] rounded-xl px-4 py-2 focus:outline-none focus:border-[#9f3a4b]"
-            value="Para volver a ganarme tu corazón, tengo que:"
-          />
-        </div>
-
-        <p id="subtitleDisplay" class="mt-3 text-sm sm:text-base text-[#6e5c60] leading-relaxed">
-          No basta con decirlo; cada punto aquí es un compromiso real que quiero cumplir contigo, paso a paso.
-        </p>
-
-        <div id="subtitleEditWrap" class="hidden mt-2">
-          <textarea
-            id="subtitleInput"
-            rows="2"
-            class="w-full text-center text-sm text-[#6e5c60] bg-[#fbf7f2] border border-[#d9c3b8] rounded-xl px-3 py-2 focus:outline-none focus:border-[#9f3a4b]"
-          >No basta con decirlo; cada punto aquí es un compromiso real que quiero cumplir contigo, paso a paso.</textarea>
-        </div>
+    <section class="thread-bridge" aria-label="El puente del hilo rojo">
+      <div class="bridge-heading">
+        <span>El puente del hilo rojo</span>
+        <button class="bridge-action" id="bridgeAction" type="button">Acercar el hilo ↓</button>
       </div>
-
-      <!-- Progress Bar -->
-      <div class="mb-7 bg-[#fbf7f2] border border-[#eadfd6] rounded-2xl p-4">
-        <div class="flex items-center justify-between text-xs sm:text-sm font-medium mb-2">
-          <span class="text-[#6e5c60]">Compromisos marcados</span>
-          <span id="progressText" class="text-[#9f3a4b] font-semibold">0 de 6</span>
-        </div>
-        <div class="w-full h-2.5 bg-[#efe4dc] rounded-full overflow-hidden">
-          <div
-            id="progressBar"
-            class="h-full bg-gradient-to-r from-[#b84a5c] to-[#9f3a4b] rounded-full transition-all duration-500 ease-out"
-            style="width: 0%"
-          ></div>
-        </div>
+      <div class="bridge-names" aria-hidden="true">
+        <span>Joseph</span>
+        <span>Rosa · Mi Sol</span>
       </div>
+      <div class="bridge-track" aria-hidden="true">
+        <svg class="bridge-braid" viewBox="0 0 360 28" preserveAspectRatio="none">
+          <path class="bridge-braid-guide" data-strand="one"></path>
+          <path class="bridge-braid-guide" data-strand="two"></path>
+          <path class="bridge-braid-guide" data-strand="three"></path>
+          <path class="bridge-braid-active strand-one" data-strand="one"></path>
+          <path class="bridge-braid-active strand-two" data-strand="two"></path>
+          <path class="bridge-braid-active strand-three" data-strand="three"></path>
+        </svg>
+        <span class="bridge-node" id="josephNode" style="left: 7%"></span>
+        <span class="bridge-node rosa" id="rosaNode" style="left: 93%"></span>
+        <span class="bridge-heart" id="bridgeHeart">♥</span>
+      </div>
+      <p class="bridge-message" id="bridgeMessage">Dos caminos en el mundo… un mismo hilo</p>
+    </section>
 
-      <!-- Promises List -->
-      <section aria-label="Lista de compromisos">
-        <ul id="promisesList" class="space-y-3"></ul>
+    <section class="intro" aria-labelledby="pageTitle">
+      <p class="eyebrow">Una historia escrita bajo las mismas estrellas</p>
+      <h1 id="pageTitle">¿Por qué quiero<br />ser tu esposo?</h1>
+      <p class="hero-destiny">Mi Roma, mi destino</p>
+      <p class="intro-note">De Joseph para Rosa · Mi Sol. Entre tantos caminos, mi corazón encontró su hogar en ti.</p>
+    </section>
 
-        <!-- Add New Promise (Visible in Edit Mode) -->
-        <form id="addPromiseForm" class="hidden mt-5 p-4 rounded-2xl bg-[#fbf7f2] border border-dashed border-[#d9c3b8] space-y-3">
-          <div class="text-xs font-semibold uppercase tracking-wider text-[#6e5c60]">
-            Añadir un nuevo compromiso
+    <svg class="astrolabe-art" viewBox="0 0 360 205" role="img" aria-label="Un astrolabio romano y un hilo rojo que une dos estrellas">
+      <path class="orbit" d="M46 151a134 134 0 0 1 268 0" />
+      <path class="arch" d="M91 174v-68a89 89 0 0 1 178 0v68M80 174h200M103 174v-67a77 77 0 0 1 154 0v67" />
+      <path class="dial" d="M143 100a37 37 0 1 1 74 0 37 37 0 0 1-74 0Z" />
+      <path class="dial" d="M155 100a25 25 0 1 1 50 0 25 25 0 0 1-50 0Z" />
+      <path class="tick" d="M180 56v8M180 136v8M136 100h8M216 100h8M149 69l6 6M205 125l6 6M211 69l-6 6M155 125l-6 6" />
+      <path class="dial" d="m180 76 7 24-7 24-7-24 7-24Z" />
+      <path class="thread-path" d="M32 153c34 20 67 18 98 7 20-7 32-19 42-19 4 0 7 2 8 6 1-4 4-6 8-6 10 0 22 12 42 19 31 11 64 13 98-7" />
+      <circle class="star" cx="30" cy="151" r="4" />
+      <circle class="star" cx="330" cy="151" r="4" />
+      <path class="heart" d="M180 166c-6-5-13-10-13-17 0-6 7-8 13-2 6-6 13-4 13 2 0 7-7 12-13 17Z" />
+      <text x="30" y="139" text-anchor="middle" fill="#a63b49" font-size="8" font-family="Georgia,serif">JOSEPH</text>
+      <text x="330" y="139" text-anchor="middle" fill="#a63b49" font-size="8" font-family="Georgia,serif">ROSA</text>
+      <text x="180" y="30" text-anchor="middle" fill="#b28a58" font-size="8" letter-spacing="2" font-family="Georgia,serif">ROMA · DESTINO</text>
+    </svg>
+
+    <section class="song-feature" aria-label="Canción principal">
+      <p class="eyebrow">La melodía que acompaña nuestra historia</p>
+      <h2>«Si nos dejan» · Luis Miguel</h2>
+      <p>Un solo amor, una promesa y todo un camino por delante.</p>
+      <audio class="song-audio" controls preload="metadata" aria-label="Reproducir Si nos dejan">
+        <source src="./assets/si-nos-dejan.mp3" type="audio/mpeg" />
+        Tu navegador no puede reproducir este archivo de audio.
+      </audio>
+    </section>
+
+    <nav class="station-nav" aria-label="Cinco estaciones de nuestra historia">
+      <a class="station-link" href="#memories"><span class="station-number">I</span><span>Encuentro</span></a>
+      <a class="station-link" href="#miRoma"><span class="station-number">II</span><span>Mi Roma</span></a>
+      <a class="station-link" href="#promises"><span class="station-number">III</span><span>Promesas</span></a>
+      <a class="station-link" href="#verses"><span class="station-number">IV</span><span>Unión</span></a>
+      <a class="station-link" href="#lastPoem"><span class="station-number">V</span><span>Destino</span></a>
+    </nav>
+
+    <svg class="thread-rule" viewBox="0 0 360 58" aria-hidden="true">
+      <path class="thread-shadow" d="M0 29h101c22 0 19-17 42-17 17 0 26 15 37 19m0 0c11-4 20-19 37-19 23 0 20 17 42 17h101" />
+      <path d="M0 29h101c22 0 19-17 42-17 17 0 26 15 37 19m0 0c11-4 20-19 37-19 23 0 20 17 42 17h101" />
+      <path class="thread-heart-knot" d="M180 49c-8-7-17-13-17-22 0-8 10-11 17-2 7-9 17-6 17 2 0 9-9 15-17 22Z" />
+    </svg>
+
+    <section class="station-section" id="memories" aria-labelledby="memoriesTitle">
+      <h2 class="station-heading" id="memoriesTitle"><span>I</span> El encuentro · Nueve recuerdos, un destino</h2>
+      <div class="memory-card" aria-label="Recuerdos de nuestra historia">
+      <div class="photo-wrap" id="photoWrap">
+        <img class="photo" id="photo" src="./assets/recuerdo-01.jpg" alt="Juntos en una noche especial, acompañados por músicos y nuestra familia." />
+        <div class="photo-shade" aria-hidden="true"></div>
+        <span class="photo-count" id="photoCount" aria-live="polite">01 / 09</span>
+      </div>
+      <div class="story-copy" aria-live="polite" aria-atomic="true">
+        <p class="story-kicker" id="storyKicker">Un recuerdo para siempre</p>
+        <h2 class="story-title" id="storyTitle">Porque contigo todo se siente como destino</h2>
+        <p class="story-poem" id="storyPoem">Eres mi razón para celebrar, eres mi sonrisa más sincera, eres mi paz en medio del caos.</p>
+      </div>
+      <nav class="controls" aria-label="Recuerdos">
+        <button class="arrow" id="previousButton" type="button" aria-label="Foto anterior">‹</button>
+        <div class="progress-area">
+          <div class="progress-track" role="progressbar" id="progressBar" aria-label="Progreso de recuerdos" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1">
+            <div class="progress-fill" id="progressFill"></div>
           </div>
-          <input
-            id="newPromiseTitle"
-            type="text"
-            placeholder="Ej: Escucharte con calma cuando algo te duela..."
-            class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#eadfd6] bg-white focus:outline-none focus:border-[#9f3a4b]"
-            required
-          />
-          <input
-            id="newPromiseNote"
-            type="text"
-            placeholder="Detalle o reflexión breve (opcional)"
-            class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#eadfd6] bg-white focus:outline-none focus:border-[#9f3a4b]"
-          />
-          <div class="flex justify-end">
-            <button
-              type="submit"
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#9f3a4b] text-white hover:bg-[#822c3b] transition"
-            >
-              Agregar a la lista
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <!-- Messages Section: Lo que quiero que sepas -->
-      <section class="mt-10 pt-8 border-t border-[#eadfd6]" aria-label="Mensajes para ti">
-        <div class="text-center max-w-lg mx-auto mb-6">
-          <p class="text-xs uppercase tracking-[0.18em] text-[#9f3a4b] font-semibold mb-1.5">
-            Lo que quiero que sepas
-          </p>
-          <p class="text-sm text-[#6e5c60]">
-            Que nunca te quede duda de lo que significas para mí.
-          </p>
+          <div class="dots" id="dots" aria-label="Ir a un recuerdo"></div>
         </div>
-        <div id="messagesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
-      </section>
+        <button class="arrow" id="nextButton" type="button" aria-label="Foto siguiente">›</button>
+      </nav>
+      </div>
+    </section>
 
-      <!-- Wax Seal / Final Letter Section -->
-      <section class="mt-10 pt-8 border-t border-[#eadfd6] text-center relative" id="sealSection">
-        <div id="sealPromptBox" class="space-y-4">
-          <p id="sealHint" class="text-sm text-[#6e5c60]">
-            Marca los compromisos arriba o abre el sello cuando quieras leer el cierre.
-          </p>
-          <button
-            id="openSealBtn"
-            type="button"
-            class="wax-seal-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-white text-sm font-medium tracking-wide cursor-pointer"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-            <span>Abrir la nota final</span>
-          </button>
-        </div>
+    <section class="mi-roma-card station-section" id="miRoma" aria-labelledby="miRomaTitle">
+      <p class="station-heading"><span>II</span> Mi hogar, mi casualidad más bonita</p>
+      <h2 id="miRomaTitle">Tú eres mi Roma</h2>
+      <p>Mi Roma no está hecha de mármol ni de monumentos. Es el lugar que encuentro en tu mirada, la calma de tu abrazo y la certeza de que, al final de cualquier camino, quiero volver a ti.</p>
+    </section>
 
-        <!-- Revealed Closing Letter -->
-        <div id="closingLetter" class="hidden text-left bg-[#fbf7f2] border border-[#eadfd6] rounded-2xl p-6 sm:p-8 mt-2 reveal-anim">
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs uppercase tracking-[0.18em] text-[#9f3a4b] font-semibold">
-              Y si me das la oportunidad...
-            </span>
-            <button
-              id="closeLetterBtn"
-              type="button"
-              class="text-xs text-[#6e5c60] hover:text-[#2c2123] underline underline-offset-2"
-            >
-              Cerrar
-            </button>
-          </div>
+    <section class="promises station-section" id="promises" aria-labelledby="promiseTitle">
+      <p class="station-heading"><span>III</span> Elegirte cada amanecer</p>
+      <h2 id="promiseTitle">Promesas para nuestro camino</h2>
+      <p class="promises-intro">No promesas perfectas: pequeñas decisiones que quiero cuidar a tu lado.</p>
+      <div class="promise-tabs" role="tablist" aria-label="Promesas para cada etapa">
+        <button class="promise-tab" id="promiseTabDawn" type="button" role="tab" aria-selected="true" aria-controls="promisePanel" data-promise="dawn">Cada amanecer</button>
+        <button class="promise-tab" id="promiseTabGrey" type="button" role="tab" aria-selected="false" aria-controls="promisePanel" data-promise="grey">Días grises</button>
+        <button class="promise-tab" id="promiseTabDream" type="button" role="tab" aria-selected="false" aria-controls="promisePanel" data-promise="dream">Nuestros sueños</button>
+        <button class="promise-tab" id="promiseTabStage" type="button" role="tab" aria-selected="false" aria-controls="promisePanel" data-promise="stage">Nuevas etapas</button>
+      </div>
+      <div class="promise-display" id="promisePanel" role="tabpanel" aria-labelledby="promiseTabDawn">
+        <strong id="promiseBadge">Cada amanecer</strong>
+        <p id="promiseText">Quiero elegirte de nuevo cada mañana, agradecer por tu vida y cuidar con ternura el camino que compartimos.</p>
+      </div>
+    </section>
 
-          <p id="letterBodyDisplay" class="font-serif-editorial text-xl sm:text-2xl leading-relaxed text-[#2c2123] italic">
-            Sé que los hechos valen mil veces más que cualquier promesa escrita. No te pido que olvides de golpe, sino que me dejes demostrarte cada día que tu paz, tu risa y tu corazón son mi prioridad.
-          </p>
+    <section class="verses station-section" id="verses" aria-labelledby="versesTitle">
+      <div class="verses-heading">
+        <p class="station-heading"><span>IV</span> El cordón de tres dobleces</p>
+        <h2 id="versesTitle">Dios, el hilo que sostiene</h2>
+        <p>El amor se cuida entre dos; la fe nos recuerda que no caminamos solos.</p>
+      </div>
+      <div class="verse-list">
+        <article class="verse-card long-verse">
+          <blockquote>«Mejores son dos que uno; porque tienen mejor paga de su trabajo. Porque si cayeren, el uno levantará á su compañero: mas ¡ay del solo! que cuando cayere, no habrá segundo que lo levante. También si dos durmieren juntos, se calentarán; mas ¿cómo se calentará uno solo? Y si alguno prevaleciere contra el uno, dos estarán contra él; y cordón de tres dobleces no presto se rompe.»</blockquote>
+          <cite>Eclesiastés 4:9–12 · Reina-Valera 1909</cite>
+        </article>
+        <article class="verse-card">
+          <blockquote>«El amor es sufrido, es benigno: el amor no tiene envidia.»</blockquote>
+          <cite>1 Corintios 13:4 · Reina-Valera 1909 (adaptado)</cite>
+        </article>
+        <article class="verse-card long-verse">
+          <blockquote>«Ponme como un sello sobre tu corazón, como una marca sobre tu brazo: porque fuerte es como la muerte el amor; duros como el sepulcro los celos: sus brasas, brasas de fuego, fuerte llama. Las muchas aguas no podrán apagar el amor, ni lo ahogarán los ríos: si diese el hombre toda la hacienda de su casa por este amor, de cierto lo menospreciaran.»</blockquote>
+          <cite>Cantares 8:6–7 · Reina-Valera 1909</cite>
+        </article>
+        <article class="verse-card">
+          <blockquote>«Así que, no son ya más dos, sino una carne: por tanto, lo que Dios juntó, no lo aparte el hombre.»</blockquote>
+          <cite>Mateo 19:6 · Reina-Valera 1909</cite>
+        </article>
+        <article class="verse-card long-verse">
+          <blockquote>«Respondió Ruth: No me ruegues que te deje, y me aparte de ti: porque donde quiera que tú fueres, iré yo; y donde quiera que vivieres, viviré. Tu pueblo será mi pueblo, y tu Dios mi Dios. Donde tú murieres, moriré yo, y allí seré sepultada: así me haga Jehová, y así me añada, que sólo la muerte hará separación entre mí y ti.»</blockquote>
+          <cite>Ruth 1:16–17 · Reina-Valera 1909</cite>
+        </article>
+      </div>
+    </section>
 
-          <div id="letterEditWrap" class="hidden mt-3 space-y-3">
-            <textarea
-              id="letterBodyInput"
-              rows="4"
-              class="w-full font-serif-editorial text-lg text-[#2c2123] bg-white border border-[#d9c3b8] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#9f3a4b]"
-            ></textarea>
-            <input
-              id="signatureInput"
-              type="text"
-              placeholder="Tu firma..."
-              class="w-full text-sm text-[#2c2123] bg-white border border-[#d9c3b8] rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#9f3a4b]"
-            />
-          </div>
-
-          <p id="signatureDisplay" class="mt-5 text-right font-serif-editorial text-xl font-semibold text-[#9f3a4b]">
-            — Con todo mi cariño, siempre tuyo.
-          </p>
-        </div>
-      </section>
-
-      <!-- Subtle Footer Actions -->
-      <footer class="mt-8 pt-5 border-t border-[#f0e7df] flex flex-wrap items-center justify-between gap-3 text-xs text-[#6e5c60]">
-        <button
-          id="copyTextBtn"
-          type="button"
-          class="inline-flex items-center gap-1.5 hover:text-[#9f3a4b] transition"
-        >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span>Copiar texto</span>
-        </button>
-
-        <button
-          id="resetBtn"
-          type="button"
-          class="hover:text-[#9f3a4b] transition"
-        >
-          Reiniciar marcas
-        </button>
-      </footer>
-    </article>
+    <svg class="thread-rule" viewBox="0 0 360 58" aria-hidden="true">
+      <path class="thread-shadow" d="M0 29h101c22 0 19-17 42-17 17 0 26 15 37 19m0 0c11-4 20-19 37-19 23 0 20 17 42 17h101" />
+      <path d="M0 29h101c22 0 19-17 42-17 17 0 26 15 37 19m0 0c11-4 20-19 37-19 23 0 20 17 42 17h101" />
+      <path class="thread-heart-knot" d="M180 49c-8-7-17-13-17-22 0-8 10-11 17-2 7-9 17-6 17 2 0 9-9 15-17 22Z" />
+    </svg>
+    <section class="last-poem station-section" id="lastPoem" aria-labelledby="lastPoemTitle">
+      <p class="station-heading"><span>V</span> Nuestro destino · Una carta para ti</p>
+      <p class="eyebrow">Un hilo rojo, una fe, un solo hogar</p>
+      <h2 id="lastPoemTitle">Mi Roma, mi destino</h2>
+      <p>
+        Dicen que los caminos llevan a Roma;<br />
+        el mío encontró su norte en ti.<br />
+        No hay mármol, mapa ni estrella<br />
+        más hermosa que tu forma de hacerme hogar.<br /><br />
+        Si un hilo rojo nos trajo hasta aquí,<br />
+        que Dios sostenga cada uno de sus nudos.<br />
+        Yo prometo andar a tu lado,<br />
+        levantarte y dejarme levantar,<br />
+        elegirte en los días de sol<br />
+        y también cuando cueste caminar.<br /><br />
+        Porque mi Roma no es una ciudad:<br />
+        es tu mano buscando la mía,<br />
+        es el sueño que hacemos de a dos,<br />
+        y el destino al que vuelvo cada día.
+      </p>
+    </section>
+    <footer class="footer">Hecho con amor, para Rosi.　♥</footer>
   </main>
-
-  <!-- Toast Notification -->
-  <div
-    id="toast"
-    role="status"
-    aria-live="polite"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-[#2c2123] text-white text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50"
-  ></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js").catch(function () {});
+    const memories = [
+      {
+        image: "./assets/recuerdo-01.jpg",
+        alt: "Juntos en una noche especial, acompañados por músicos y nuestra familia.",
+        kicker: "Un recuerdo para siempre",
+        title: "Porque contigo todo se siente como destino",
+        poem: "Eres mi razón para celebrar, eres mi sonrisa más sincera, eres mi paz en medio del caos."
+      },
+      {
+        image: "./assets/recuerdo-02.jpg",
+        alt: "Un retrato cercano y espontáneo de los dos, descansando juntos.",
+        kicker: "Mi lugar favorito",
+        title: "En tus ojos encontré mi hogar",
+        poem: "No necesité mapas para saber que había llegado: bastó tenerte cerca y descubrir que hasta el silencio se siente como casa."
+      },
+      {
+        image: "./assets/recuerdo-03.jpg",
+        alt: "Un retrato en blanco y negro de los dos abrazados.",
+        kicker: "En cualquier tiempo",
+        title: "Te reconocería en cualquier cielo",
+        poem: "Aunque el mundo perdiera sus colores, reconocería tu abrazo. Hay hilos que ni la noche ni los años consiguen borrar."
+      },
+      {
+        image: "./assets/recuerdo-04.jpg",
+        alt: "Un momento divertido frente al espejo, arreglándose juntos.",
+        kicker: "Lo cotidiano también cuenta",
+        title: "Las pequeñas cosas también son destino",
+        poem: "Entre espejos, risas y planes improvisados, voy entendiendo que mi Roma no es una ciudad: es compartir lo cotidiano contigo."
+      },
+      {
+        image: "./assets/recuerdo-05.jpg",
+        alt: "Un beso bajo las luces cálidas de una noche juntos.",
+        kicker: "Y todavía me emocionas",
+        title: "Hay luces que solo encuentro en ti",
+        poem: "Bajo las luces de aquella noche, el mundo siguió girando; para mí, el tiempo se detuvo justo donde comenzaba tu abrazo."
+      },
+      {
+        image: "./assets/recuerdo-06.jpg",
+        alt: "Los dos compartiendo una salida y mirando algo juntos.",
+        kicker: "Aventuras pequeñas, recuerdos grandes",
+        title: "Tu mirada también señala el rumbo",
+        poem: "No importa qué paisaje tengamos enfrente: mi aventura favorita es descubrirlo contigo y guardar tu risa en el camino."
+      },
+      {
+        image: "./assets/recuerdo-07.jpg",
+        alt: "Las manos de ambos unidas mientras caminan.",
+        kicker: "Siempre de la mano",
+        title: "La noche que inició nuestra Roma",
+        poem: "Tu mano encontró la mía y el camino se hizo más amable. Esa noche marcó el comienzo de nuestra historia; creo que fue el momento en que ambos dejamos nuestros miedos y dudas a un lado."
+      },
+      {
+        image: "./assets/recuerdo-08.jpg",
+        alt: "Una selfie divertida de los dos durante un momento de cuidado y risas.",
+        kicker: "Mi cómplice favorita",
+        title: "Mi persona favorita para reír",
+        poem: "Con mascarillas, caras raras y ninguna pose, me recuerdas que el amor también es reír hasta que nos duela la barriga."
+      },
+      {
+        image: "./assets/recuerdo-09.jpg",
+        alt: "Celebrando juntos frente a globos y una mesa llena de dulces.",
+        kicker: "Todo lo que viene",
+        title: "Quiero celebrar cada capítulo contigo",
+        poem: "Hoy celebramos este instante; mañana, todos los que faltan. Que nunca nos falten razones para brindar por la vida que hacemos juntos."
+      }
+    ];
+
+    const photo = document.getElementById("photo");
+    const photoCount = document.getElementById("photoCount");
+    const storyKicker = document.getElementById("storyKicker");
+    const storyTitle = document.getElementById("storyTitle");
+    const storyPoem = document.getElementById("storyPoem");
+    const progressBar = document.getElementById("progressBar");
+    const progressFill = document.getElementById("progressFill");
+    const dots = document.getElementById("dots");
+    const toast = document.getElementById("toast");
+    let activeIndex = 0;
+    let toastTimer;
+
+    function showMemory(index) {
+      activeIndex = (index + memories.length) % memories.length;
+      const memory = memories[activeIndex];
+      photo.src = memory.image;
+      photo.alt = memory.alt;
+      photoCount.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(memories.length).padStart(2, "0")}`;
+      storyKicker.textContent = memory.kicker;
+      storyTitle.textContent = memory.title;
+      storyPoem.textContent = memory.poem;
+      progressFill.style.width = `${((activeIndex + 1) / memories.length) * 100}%`;
+      progressBar.setAttribute("aria-valuenow", String(activeIndex + 1));
+      dots.querySelectorAll("button").forEach((dot, dotIndex) => {
+        dot.setAttribute("aria-current", String(dotIndex === activeIndex));
       });
     }
-  </script>
 
-  <script>
-    (function () {
-      const STORAGE_KEY = 'corazon_compromisos_v1';
+    memories.forEach((memory, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "dot";
+      dot.setAttribute("aria-label", `Mostrar recuerdo ${index + 1}`);
+      dot.setAttribute("aria-current", String(index === 0));
+      dot.addEventListener("click", () => showMemory(index));
+      dots.appendChild(dot);
+    });
 
-      const DEFAULT_STATE = {
-        headline: 'Para volver a ganarme tu corazón, tengo que:',
-        subtitle: 'No basta con decirlo; cada punto aquí es un compromiso real que quiero cumplir contigo, paso a paso.',
-        letterBody: 'Sé que los hechos valen mil veces más que cualquier promesa escrita. No te pido que olvides de golpe, sino que me dejes demostrarte cada día que tu paz, tu risa y tu corazón son mi prioridad.',
-        signature: '— Con todo mi cariño, siempre tuyo.',
-        messages: [
-          {
-            id: 'm1',
-            label: 'Directo y sincero',
-            text: 'Quiero que te quede algo muy claro: no hay nadie más a quien quiera, ni nadie con quien me imagine compartiendo mi vida. Eres el amor de mi vida, y aunque me toque demostrarlo mil veces, no voy a dejar de elegirte.'
-          },
-          {
-            id: 'm2',
-            label: 'Desde el corazón',
-            text: 'No necesito buscar en ningún otro lado lo que ya encontré contigo. Eres el amor de mi vida, y mi único propósito es volver a ganarme tu confianza y tu corazón, porque contigo lo tengo todo.'
-          },
-          {
-            id: 'm3',
-            label: 'Para recordar cada día',
-            text: 'Solo quería recordarte que no hay nadie más para mí. Eres el amor de mi vida, hoy y siempre.'
-          },
-          {
-            id: 'm4',
-            label: 'Promesa serena',
-            text: 'Pueden pasar mil días y mil personas, pero mi corazón ya sabe dónde pertenece. No quiero a nadie más que a ti; eres el amor de mi vida y el lugar al que siempre quiero volver.'
-          }
-        ],
-        promises: [
-          {
-            id: 'p1',
-            title: 'Escucharte sin ponerme a la defensiva',
-            note: 'Entender primero cómo te sientes antes de buscar una explicación o una excusa.',
-            checked: false
-          },
-          {
-            id: 'p2',
-            title: 'Demostrar con hechos lo que prometo con palabras',
-            note: 'Que la constancia sea la prueba más clara de cuánto me importas.',
-            checked: false
-          },
-          {
-            id: 'p3',
-            title: 'Cuidar los pequeños detalles de todos los días',
-            note: 'No esperar a una fecha especial para recordarte lo valiosa que eres para mí.',
-            checked: false
-          },
-          {
-            id: 'p4',
-            title: 'Tener paciencia y calma en los momentos difíciles',
-            note: 'Elegir el diálogo y el abrazo por encima del orgullo.',
-            checked: false
-          },
-          {
-            id: 'p5',
-            title: 'Hablar siempre con la verdad y el corazón abierto',
-            note: 'Construir un espacio seguro donde la confianza vuelva a sentirse ligera.',
-            checked: false
-          },
-          {
-            id: 'p6',
-            title: 'Hacerte sonreír y cuidar tu paz cada día',
-            note: 'Ser un lugar tranquilo al que siempre quieras volver.',
-            checked: false
-          }
-        ]
-      };
+    const promises = {
+      dawn: {
+        badge: "Cada amanecer",
+        text: "Quiero elegirte de nuevo cada mañana, agradecer por tu vida y cuidar con ternura el camino que compartimos."
+      },
+      grey: {
+        badge: "En los días grises",
+        text: "Prometo escucharte con paciencia, acompañarte sin juzgar y recordar que somos equipo incluso cuando el cielo se nuble."
+      },
+      dream: {
+        badge: "En nuestros sueños",
+        text: "Quiero apoyar tus sueños, celebrar cada paso y ayudarte a levantarte si alguna vez el camino se pone difícil."
+      },
+      stage: {
+        badge: "En cada nueva etapa",
+        text: "Prometo seguir siendo tu compañero y tu amigo, hablar con honestidad y volver a escogerte con amor y libertad."
+      }
+    };
+    const promiseTabs = Array.from(document.querySelectorAll(".promise-tab"));
+    const promisePanel = document.getElementById("promisePanel");
+    const promiseBadge = document.getElementById("promiseBadge");
+    const promiseText = document.getElementById("promiseText");
+    promiseTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        const promise = promises[tab.dataset.promise];
+        if (!promise) return;
+        promiseTabs.forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
+        promisePanel.setAttribute("aria-labelledby", tab.id);
+        promiseBadge.textContent = promise.badge;
+        promiseText.textContent = promise.text;
+      });
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const offset = event.key === "ArrowRight" ? 1 : -1;
+        const nextTab = promiseTabs[(index + offset + promiseTabs.length) % promiseTabs.length];
+        nextTab.focus();
+        nextTab.click();
+      });
+    });
 
-      let state = loadState();
-      let isEditMode = false;
-      let soundEnabled = false;
-      let audioCtx = null;
+    const josephNode = document.getElementById("josephNode");
+    const rosaNode = document.getElementById("rosaNode");
+    const bridgeHeart = document.getElementById("bridgeHeart");
+    const bridgeMessage = document.getElementById("bridgeMessage");
+    const bridgeAction = document.getElementById("bridgeAction");
+    const braidStrands = ["one", "two", "three"];
+    const braidActivePaths = [...document.querySelectorAll(".bridge-braid-active")];
 
-      // DOM elements
-      const promisesList = document.getElementById('promisesList');
-      const messagesGrid = document.getElementById('messagesGrid');
-      const progressText = document.getElementById('progressText');
-      const progressBar = document.getElementById('progressBar');
-      const modeToggleBtn = document.getElementById('modeToggleBtn');
-      const modeLabel = document.getElementById('modeLabel');
-      const soundToggleBtn = document.getElementById('soundToggleBtn');
-      const soundLabel = document.getElementById('soundLabel');
-      const soundIconOff = document.getElementById('soundIconOff');
-      const soundIconOn = document.getElementById('soundIconOn');
+    function createBraidPath(phase) {
+      const points = [];
+      for (let x = 24; x <= 336; x += 6) {
+        const angle = ((x - 24) / 312) * Math.PI * 10 + phase;
+        points.push({ x, y: 14 + Math.sin(angle) * 5 });
+      }
 
-      const headlineDisplay = document.getElementById('headlineDisplay');
-      const headlineEditWrap = document.getElementById('headlineEditWrap');
-      const headlineInput = document.getElementById('headlineInput');
+      let pathData = `M${points[0].x} ${points[0].y.toFixed(2)}`;
+      for (let index = 0; index < points.length - 1; index += 1) {
+        const previous = points[Math.max(0, index - 1)];
+        const start = points[index];
+        const end = points[index + 1];
+        const next = points[Math.min(points.length - 1, index + 2)];
+        const control1 = {
+          x: start.x + (end.x - previous.x) / 6,
+          y: start.y + (end.y - previous.y) / 6
+        };
+        const control2 = {
+          x: end.x - (next.x - start.x) / 6,
+          y: end.y - (next.y - start.y) / 6
+        };
+        pathData += ` C${control1.x.toFixed(2)} ${control1.y.toFixed(2)} ${control2.x.toFixed(2)} ${control2.y.toFixed(2)} ${end.x} ${end.y.toFixed(2)}`;
+      }
+      return pathData;
+    }
 
-      const subtitleDisplay = document.getElementById('subtitleDisplay');
-      const subtitleEditWrap = document.getElementById('subtitleEditWrap');
-      const subtitleInput = document.getElementById('subtitleInput');
+    braidStrands.forEach((strand, index) => {
+      const phase = (index * Math.PI * 2) / braidStrands.length;
+      const pathData = createBraidPath(phase);
+      document.querySelectorAll(`[data-strand="${strand}"]`).forEach((path) => {
+        path.setAttribute("d", pathData);
+      });
+    });
 
-      const addPromiseForm = document.getElementById('addPromiseForm');
-      const newPromiseTitle = document.getElementById('newPromiseTitle');
-      const newPromiseNote = document.getElementById('newPromiseNote');
+    braidActivePaths.forEach((path) => {
+      const length = path.getTotalLength();
+      path.style.strokeDasharray = String(length);
+      path.dataset.length = String(length);
+    });
 
-      const sealSection = document.getElementById('sealSection');
-      const sealPromptBox = document.getElementById('sealPromptBox');
-      const sealHint = document.getElementById('sealHint');
-      const openSealBtn = document.getElementById('openSealBtn');
-      const closingLetter = document.getElementById('closingLetter');
-      const closeLetterBtn = document.getElementById('closeLetterBtn');
-
-      const letterBodyDisplay = document.getElementById('letterBodyDisplay');
-      const letterEditWrap = document.getElementById('letterEditWrap');
-      const letterBodyInput = document.getElementById('letterBodyInput');
-      const signatureDisplay = document.getElementById('signatureDisplay');
-      const signatureInput = document.getElementById('signatureInput');
-
-      const copyTextBtn = document.getElementById('copyTextBtn');
-      const resetBtn = document.getElementById('resetBtn');
-      const toast = document.getElementById('toast');
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.promises)) {
-              return { ...DEFAULT_STATE, ...parsed, messages: Array.isArray(parsed.messages) && parsed.messages.length ? parsed.messages : DEFAULT_STATE.messages };
-            }
-          }
-        } catch (e) {
-          // Ignore storage restrictions
+    function updateThreadBridge() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      const distance = 43 * progress;
+      josephNode.style.left = `${7 + distance}%`;
+      rosaNode.style.left = `${93 - distance}%`;
+      const faithProgress = Math.min(1, Math.max(0, (progress - 0.55) / 0.45));
+      braidActivePaths.forEach((path) => {
+        const strandProgress = path.classList.contains("strand-three") ? faithProgress : progress;
+        path.style.strokeDashoffset = String(Number(path.dataset.length) * (1 - strandProgress));
+        if (path.classList.contains("strand-three")) {
+          path.style.opacity = String(0.35 + faithProgress * 0.65);
         }
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      });
+      bridgeHeart.classList.toggle("is-near", progress >= 0.78);
+
+      const messages = [
+        "Dos caminos en el mundo… un mismo hilo",
+        "El hilo rojo empieza a acercarnos",
+        "Cada recuerdo nos lleva un poco más a casa",
+        "A un latido de encontrarnos en Roma",
+        "Un solo corazón, con Dios como fundamento"
+      ];
+      const stage = progress < 0.15 ? 0 : progress < 0.37 ? 1 : progress < 0.62 ? 2 : progress < 0.86 ? 3 : 4;
+      bridgeMessage.textContent = messages[stage];
+      bridgeAction.textContent = progress >= 0.78 ? "Volver al comienzo ↑" : "Acercar el hilo ↓";
+      bridgeAction.dataset.destination = progress >= 0.78 ? "top" : "memories";
+    }
+
+    bridgeAction.addEventListener("click", () => {
+      const destination = bridgeAction.dataset.destination === "top"
+        ? document.querySelector(".topbar")
+        : document.getElementById("memories");
+      destination.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    window.addEventListener("scroll", updateThreadBridge, { passive: true });
+    window.addEventListener("resize", updateThreadBridge);
+    updateThreadBridge();
+
+    document.getElementById("previousButton").addEventListener("click", () => showMemory(activeIndex - 1));
+    document.getElementById("nextButton").addEventListener("click", () => showMemory(activeIndex + 1));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") showMemory(activeIndex - 1);
+      if (event.key === "ArrowRight") showMemory(activeIndex + 1);
+    });
+
+    let touchStartX = 0;
+    const photoWrap = document.getElementById("photoWrap");
+    photoWrap.addEventListener("touchstart", (event) => {
+      touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    photoWrap.addEventListener("touchend", (event) => {
+      const distance = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(distance) > 45) showMemory(activeIndex + (distance < 0 ? 1 : -1));
+    }, { passive: true });
+
+    let installPrompt;
+    const installButton = document.getElementById("installButton");
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installPrompt = event;
+    });
+    installButton.addEventListener("click", async () => {
+      if (installPrompt) {
+        installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        installPrompt = null;
+        if (choice.outcome === "accepted") installButton.hidden = true;
+      } else {
+        toast.textContent = "En el menú del navegador, elige «Añadir a pantalla de inicio».";
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
       }
+    });
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          // Ignore storage restrictions
-        }
-      }
-
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.remove('opacity-0');
-        toast.classList.add('opacity-100');
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => {
-          toast.classList.remove('opacity-100');
-          toast.classList.add('opacity-0');
-        }, 2400);
-      }
-
-      let youtubePlayer = null;
-      let youtubeReady = false;
-
-      window.onYouTubeIframeAPIReady = function () {
-        youtubeReady = true;
-        if (soundEnabled) startBackgroundMusic();
-      };
-
-      function createMusicPlayer() {
-        if (!youtubeReady || !window.YT || !window.YT.Player) return false;
-        if (youtubePlayer) return true;
-
-        youtubePlayer = new YT.Player('musicPlayer', {
-          height: '1',
-          width: '1',
-          videoId: '3sur4BmjQt8',
-          playerVars: {
-            autoplay: 1,
-            controls: 0,
-            disablekb: 1,
-            fs: 0,
-            loop: 1,
-            modestbranding: 1,
-            playlist: '3sur4BmjQt8',
-            playsinline: 1,
-            rel: 0
-          },
-          events: {
-            onReady: function (event) {
-              event.target.setVolume(45);
-              if (soundEnabled) event.target.playVideo();
-            }
-          }
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((error) => {
+          console.error("No se pudo preparar el modo sin conexión.", error);
         });
-        return true;
-      }
-
-      function startBackgroundMusic() {
-        if (youtubePlayer && typeof youtubePlayer.playVideo === 'function') {
-          youtubePlayer.playVideo();
-        } else {
-          createMusicPlayer();
-        }
-      }
-
-      function stopBackgroundMusic() {
-        if (youtubePlayer && typeof youtubePlayer.pauseVideo === 'function') {
-          youtubePlayer.pauseVideo();
-        }
-      }
-
-      function playSoftTone(freq, duration = 0.25) {
-        if (!soundEnabled) return;
-        try {
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return;
-            audioCtx = new Ctx();
-          }
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-          }
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + duration);
-        } catch (e) {
-          // Ignore audio errors
-        }
-      }
-
-      function spawnPetals() {
-        const colors = ['#9f3a4b', '#d47a88', '#5c7260', '#e3b5bc'];
-        for (let i = 0; i < 10; i++) {
-          const el = document.createElement('span');
-          el.className = 'petal-particle';
-          el.style.left = (20 + Math.random() * 60) + '%';
-          el.style.top = '10px';
-          el.style.width = '8px';
-          el.style.height = '12px';
-          el.style.borderRadius = '8px 0 8px 0';
-          el.style.backgroundColor = colors[i % colors.length];
-          el.style.animationDelay = (Math.random() * 0.4) + 's';
-          sealSection.appendChild(el);
-          setTimeout(() => el.remove(), 2900);
-        }
-      }
-
-      function renderHeaderAndLetter() {
-        headlineDisplay.textContent = state.headline;
-        headlineInput.value = state.headline;
-
-        subtitleDisplay.textContent = state.subtitle;
-        subtitleInput.value = state.subtitle;
-
-        letterBodyDisplay.textContent = state.letterBody;
-        letterBodyInput.value = state.letterBody;
-
-        signatureDisplay.textContent = state.signature;
-        signatureInput.value = state.signature;
-
-        headlineDisplay.classList.toggle('hidden', isEditMode);
-        headlineEditWrap.classList.toggle('hidden', !isEditMode);
-
-        subtitleDisplay.classList.toggle('hidden', isEditMode);
-        subtitleEditWrap.classList.toggle('hidden', !isEditMode);
-
-        addPromiseForm.classList.toggle('hidden', !isEditMode);
-
-        letterBodyDisplay.classList.toggle('hidden', isEditMode);
-        signatureDisplay.classList.toggle('hidden', isEditMode);
-        letterEditWrap.classList.toggle('hidden', !isEditMode);
-
-        modeLabel.textContent = isEditMode ? 'Ver carta' : 'Personalizar';
-      }
-
-      function renderProgress() {
-        const total = state.promises.length;
-        const checked = state.promises.filter(p => p.checked).length;
-        const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
-
-        progressText.textContent = `${checked} de ${total}`;
-        progressBar.style.width = `${pct}%`;
-
-        if (total > 0 && checked === total) {
-          sealHint.textContent = 'Todos los compromisos están marcados. Ya puedes abrir la nota final.';
-          sealHint.classList.add('text-[#9f3a4b]', 'font-medium');
-        } else {
-          sealHint.textContent = 'Marca los compromisos arriba o abre el sello cuando quieras leer el cierre.';
-          sealHint.classList.remove('text-[#9f3a4b]', 'font-medium');
-        }
-      }
-
-      function renderMessages() {
-        messagesGrid.innerHTML = '';
-        state.messages.forEach((msg) => {
-          const card = document.createElement('div');
-          card.className = 'rounded-2xl border border-[#eadfd6] bg-[#fbf7f2] p-4 sm:p-5 flex flex-col justify-between';
-
-          if (isEditMode) {
-            card.innerHTML = `
-              <div class="space-y-2">
-                <input
-                  type="text"
-                  data-edit-msg-label="${msg.id}"
-                  class="w-full text-xs font-semibold uppercase tracking-wider text-[#9f3a4b] bg-white border border-[#eadfd6] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#9f3a4b]"
-                  value="${escapeAttr(msg.label)}"
-                />
-                <textarea
-                  rows="4"
-                  data-edit-msg-text="${msg.id}"
-                  class="w-full text-sm text-[#2c2123] bg-white border border-[#eadfd6] rounded-lg px-3 py-2 focus:outline-none focus:border-[#9f3a4b] leading-relaxed"
-                >${escapeHtml(msg.text)}</textarea>
-              </div>
-            `;
-          } else {
-            card.innerHTML = `
-              <div>
-                <div class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9f3a4b] mb-2">
-                  <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                  </svg>
-                  <span>${escapeHtml(msg.label)}</span>
-                </div>
-                <p class="font-serif-editorial text-lg sm:text-[1.18rem] leading-relaxed text-[#2c2123] italic">
-                  «${escapeHtml(msg.text)}»
-                </p>
-              </div>
-            `;
-          }
-          messagesGrid.appendChild(card);
-        });
-      }
-
-      function renderPromises() {
-        promisesList.innerHTML = '';
-
-        if (state.promises.length === 0) {
-          const empty = document.createElement('li');
-          empty.className = 'text-center py-6 text-sm text-[#6e5c60] bg-[#fbf7f2] rounded-2xl border border-[#eadfd6]';
-          empty.textContent = 'Aún no hay compromisos en la lista. Activa "Personalizar" para agregar uno.';
-          promisesList.appendChild(empty);
-          renderProgress();
-          return;
-        }
-
-        state.promises.forEach((item, index) => {
-          const li = document.createElement('li');
-          li.className = `promise-item rounded-2xl border border-[#eadfd6] bg-[#fffdf9] p-4 sm:p-5 ${item.checked ? 'is-checked' : ''}`;
-
-          if (isEditMode) {
-            li.innerHTML = `
-              <div class="flex items-start gap-3">
-                <span class="mt-1 text-xs font-semibold text-[#9f3a4b] w-5 shrink-0">${index + 1}.</span>
-                <div class="flex-1 space-y-2">
-                  <input
-                    type="text"
-                    data-edit-title="${item.id}"
-                    class="w-full text-sm font-medium text-[#2c2123] bg-[#fbf7f2] border border-[#eadfd6] rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#9f3a4b]"
-                    value="${escapeAttr(item.title)}"
-                  />
-                  <input
-                    type="text"
-                    data-edit-note="${item.id}"
-                    placeholder="Detalle opcional..."
-                    class="w-full text-xs text-[#6e5c60] bg-[#fbf7f2] border border-[#eadfd6] rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#9f3a4b]"
-                    value="${escapeAttr(item.note || '')}"
-                  />
-                </div>
-                <button
-                  type="button"
-                  data-delete-id="${item.id}"
-                  class="text-xs text-[#6e5c60] hover:text-[#9f3a4b] px-2 py-1 rounded-lg hover:bg-[#f5e6e8] transition"
-                  title="Eliminar compromiso"
-                >
-                  Quitar
-                </button>
-              </div>
-            `;
-          } else {
-            li.innerHTML = `
-              <button
-                type="button"
-                data-toggle-id="${item.id}"
-                aria-pressed="${item.checked ? 'true' : 'false'}"
-                class="w-full text-left flex items-start gap-3.5 sm:gap-4 cursor-pointer focus:outline-none"
-              >
-                <span class="heart-check mt-0.5 w-6 h-6 rounded-full border-2 border-[#d9c3b8] flex items-center justify-center shrink-0 text-transparent">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                  </svg>
-                </span>
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-baseline gap-2">
-                    <span class="text-xs font-semibold text-[#9f3a4b]">0${index + 1}</span>
-                    <h2 class="text-sm sm:text-base font-medium text-[#2c2123] leading-snug">
-                      ${escapeHtml(item.title)}
-                    </h2>
-                  </div>
-                  ${item.note ? `<p class="mt-1 text-xs sm:text-sm text-[#6e5c60] leading-relaxed">${escapeHtml(item.note)}</p>` : ''}
-                </div>
-              </button>
-            `;
-          }
-
-          promisesList.appendChild(li);
-        });
-
-        renderProgress();
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function escapeAttr(str) {
-        return escapeHtml(str).replace(/'/g, '&#39;');
-      }
-
-      // Event Delegation for Promises List
-      promisesList.addEventListener('click', (e) => {
-        const toggleBtn = e.target.closest('[data-toggle-id]');
-        if (toggleBtn) {
-          const id = toggleBtn.getAttribute('data-toggle-id');
-          const found = state.promises.find(p => p.id === id);
-          if (found) {
-            found.checked = !found.checked;
-            saveState();
-            renderPromises();
-            playSoftTone(found.checked ? 523.25 : 392.0, 0.22);
-          }
-          return;
-        }
-
-        const deleteBtn = e.target.closest('[data-delete-id]');
-        if (deleteBtn) {
-          const id = deleteBtn.getAttribute('data-delete-id');
-          state.promises = state.promises.filter(p => p.id !== id);
-          saveState();
-          renderPromises();
-          showToast('Compromiso eliminado');
-        }
       });
-
-      promisesList.addEventListener('input', (e) => {
-        const titleId = e.target.getAttribute('data-edit-title');
-        if (titleId) {
-          const found = state.promises.find(p => p.id === titleId);
-          if (found) {
-            found.title = e.target.value;
-            saveState();
-          }
-          return;
-        }
-
-        const noteId = e.target.getAttribute('data-edit-note');
-        if (noteId) {
-          const found = state.promises.find(p => p.id === noteId);
-          if (found) {
-            found.note = e.target.value;
-            saveState();
-          }
-        }
-      });
-
-      // Header & Letter live editing
-      headlineInput.addEventListener('input', () => {
-        state.headline = headlineInput.value;
-        saveState();
-      });
-
-      subtitleInput.addEventListener('input', () => {
-        state.subtitle = subtitleInput.value;
-        saveState();
-      });
-
-      letterBodyInput.addEventListener('input', () => {
-        state.letterBody = letterBodyInput.value;
-        saveState();
-      });
-
-      signatureInput.addEventListener('input', () => {
-        state.signature = signatureInput.value;
-        saveState();
-      });
-
-      // Add new promise
-      addPromiseForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const title = newPromiseTitle.value.trim();
-        if (!title) return;
-        const note = newPromiseNote.value.trim();
-        state.promises.push({
-          id: 'p_' + Date.now(),
-          title,
-          note,
-          checked: false
-        });
-        newPromiseTitle.value = '';
-        newPromiseNote.value = '';
-        saveState();
-        renderPromises();
-        showToast('Compromiso agregado');
-      });
-
-      // Toggle Edit / View Mode
-      modeToggleBtn.addEventListener('click', () => {
-        isEditMode = !isEditMode;
-        if (isEditMode) {
-          sealPromptBox.classList.add('hidden');
-          closingLetter.classList.remove('hidden');
-        }
-        renderHeaderAndLetter();
-        renderPromises();
-        renderMessages();
-      });
-
-      // Background Music Toggle
-      soundToggleBtn.addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
-        soundLabel.textContent = soundEnabled ? 'Música: On' : 'Música: Off';
-        soundIconOff.classList.toggle('hidden', soundEnabled);
-        soundIconOn.classList.toggle('hidden', !soundEnabled);
-        if (soundEnabled) {
-          startBackgroundMusic();
-          showToast('Música de fondo activada');
-        } else {
-          stopBackgroundMusic();
-          showToast('Música pausada');
-        }
-      });
-
-      // Open / Close Seal
-      openSealBtn.addEventListener('click', () => {
-        sealPromptBox.classList.add('hidden');
-        closingLetter.classList.remove('hidden');
-        playSoftTone(659.25, 0.38);
-        spawnPetals();
-      });
-
-      closeLetterBtn.addEventListener('click', () => {
-        closingLetter.classList.add('hidden');
-        sealPromptBox.classList.remove('hidden');
-      });
-
-      // Copy full text
-      copyTextBtn.addEventListener('click', () => {
-        const lines = [
-          state.headline,
-          '',
-          ...state.promises.map((p, i) => `${i + 1}. ${p.title}${p.note ? ' — ' + p.note : ''}`),
-          '',
-          'Lo que quiero que sepas:',
-          ...state.messages.map(m => `• ${m.label}: «${m.text}»`),
-          '',
-          state.letterBody,
-          state.signature
-        ].join('\n');
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(lines).then(() => {
-            showToast('Texto copiado al portapapeles');
-          }).catch(() => fallbackCopy(lines));
-        } else {
-          fallbackCopy(lines);
-        }
-      });
-
-      function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('Texto copiado al portapapeles');
-        } catch (e) {
-          showToast('No se pudo copiar automáticamente');
-        }
-        document.body.removeChild(ta);
-      }
-
-      // Reset checks
-      resetBtn.addEventListener('click', () => {
-        state.promises.forEach(p => { p.checked = false; });
-        saveState();
-        renderPromises();
-        if (!isEditMode) {
-          closingLetter.classList.add('hidden');
-          sealPromptBox.classList.remove('hidden');
-        }
-        showToast('Marcas reiniciadas');
-      });
-
-      messagesGrid.addEventListener('input', (e) => {
-        const labelId = e.target.getAttribute('data-edit-msg-label');
-        if (labelId) {
-          const found = state.messages.find(m => m.id === labelId);
-          if (found) {
-            found.label = e.target.value;
-            saveState();
-          }
-          return;
-        }
-        const textId = e.target.getAttribute('data-edit-msg-text');
-        if (textId) {
-          const found = state.messages.find(m => m.id === textId);
-          if (found) {
-            found.text = e.target.value;
-            saveState();
-          }
-        }
-      });
-
-      // Initial render
-      renderHeaderAndLetter();
-      renderPromises();
-      renderMessages();
-    })();
+    }
   </script>
 </body>
 </html>

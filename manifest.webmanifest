@@ -1,14 +1,14 @@
 {
-  "name": "Mi Carta de Amor",
-  "short_name": "Mi Carta",
-  "description": "Una carta romántica con compromisos, mensajes y una nota especial.",
+  "name": "Mi Roma, mi destino",
+  "short_name": "Mi Roma",
+  "description": "Un recorrido por nuestro hilo rojo, nuestros recuerdos y promesas.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fbf7f2",
-  "theme_color": "#9f3a4b",
+  "background_color": "#fbf7f1",
+  "theme_color": "#a63b49",
   "lang": "es",
   "icons": [
     {

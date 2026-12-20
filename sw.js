@@ -1,9 +1,11 @@
-const CACHE_NAME = "mi-carta-amor-v1";
+const CACHE_NAME = "nuestra-historia-v10";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  ...Array.from({ length: 9 }, (_, index) => `./assets/recuerdo-${String(index + 1).padStart(2, "0")}.jpg`),
+  "./assets/si-nos-dejan.mp3"
 ];
 
 self.addEventListener("install", (event) => {
